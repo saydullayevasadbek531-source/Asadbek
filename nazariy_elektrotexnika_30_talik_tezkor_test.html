@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nazariy elektrotexnika — 30 talik tezkor test</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #94a3b8;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #a5b4fc;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --rose: #e11d48;
+      --rose-dark: #be123c;
+      --rose-bg: #fff1f2;
+      --rose-border: #fda4af;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    sub, sup { font-size: 0.72em; line-height: 0; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--indigo); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .timer-pill {
+      display: none;
+      align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px;
+      background: var(--slate-100); color: #334155;
+      font-size: 12px; font-weight: 600;
+    }
+    @media (min-width: 640px) {
+      .timer-pill { display: inline-flex; }
+      .header-inner { padding: 0 24px; }
+      .brand-title { font-size: 16px; }
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-outline {
+      background: var(--surface); border: 1px solid var(--border); color: #334155;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--slate-50); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--indigo); color: #fff; box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--indigo-dark); }
+    .btn-dark { background: var(--slate-900); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: var(--slate-800); }
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-dark); }
+    .btn-rose-soft {
+      background: var(--rose-bg); border: 1px solid var(--rose-border); color: var(--rose-dark);
+    }
+    .btn-rose-soft:hover:not(:disabled) { background: #ffe4e6; }
+
+    .badge-count {
+      padding: 1px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: var(--indigo-bg); color: var(--indigo);
+    }
+
+    /* Main Container */
+    .main {
+      flex: 1;
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+    @media (min-width: 640px) {
+      .main { padding: 28px 24px 40px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack-md { display: flex; flex-direction: column; gap: 20px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Top Progress Strip */
+    .progress-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .progress-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .meta-group { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .pill-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .pill-rose { background: var(--rose-bg); color: var(--rose-dark); }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald-dark); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-slate { background: var(--slate-100); color: #334155; }
+
+    .answered-text { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .answered-text strong { color: var(--text); }
+
+    .live-score {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--slate-100); font-size: 12px; font-weight: 600;
+    }
+    .live-score .ok { color: var(--emerald-dark); }
+    .live-score .bad { color: var(--rose-dark); }
+    .live-score .sep { color: var(--border-strong); }
+
+    .segmented {
+      display: inline-flex; align-items: center;
+      background: var(--slate-100); padding: 4px; border-radius: 12px;
+      font-size: 12px; font-weight: 600;
+    }
+    .seg-btn {
+      padding: 6px 12px; border-radius: 8px; color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface); color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--slate-100); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: var(--indigo); border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz Grid Layout */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .quiz-grid { grid-template-columns: 8fr 4fr; }
+    }
+
+    /* Question Card */
+    .q-card { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 640px) { .q-card { padding: 28px; } }
+
+    .q-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .q-badges { display: flex; align-items: center; gap: 8px; }
+    .q-num-badge {
+      padding: 4px 12px; border-radius: 8px;
+      background: var(--slate-900); color: #fff;
+      font-size: 13px; font-weight: 700;
+    }
+    .q-bank-badge {
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--slate-100); color: var(--text-muted);
+      font-size: 12px; font-weight: 600;
+    }
+    .mobile-timer {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+    }
+    @media (min-width: 640px) { .mobile-timer { display: none; } }
+
+    .q-title {
+      font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.4;
+    }
+    @media (min-width: 640px) { .q-title { font-size: 20px; } }
+
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      width: 100%; text-align: left;
+      padding: 14px 16px; border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface); color: var(--text);
+      display: flex; align-items: center; gap: 14px;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--indigo-border);
+      background: #f5f7ff;
+      transform: translateY(-1px);
+    }
+    .option-btn.selected {
+      border-color: var(--indigo);
+      background: var(--indigo-bg);
+      box-shadow: 0 0 0 1px var(--indigo);
+    }
+    .option-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      box-shadow: 0 0 0 1px var(--emerald);
+      opacity: 1;
+    }
+    .option-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #881337;
+      box-shadow: 0 0 0 1px var(--rose);
+      opacity: 1;
+    }
+    .option-btn.dimmed {
+      border-color: var(--border);
+      background: var(--slate-50);
+      color: var(--text-soft);
+      opacity: 0.75;
+    }
+    .opt-letter {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--slate-100); color: #334155;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; flex-shrink: 0;
+    }
+    .option-btn.selected .opt-letter { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .option-btn.correct .opt-letter { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .option-btn.wrong .opt-letter { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .opt-text { font-size: 15px; font-weight: 500; line-height: 1.4; word-break: break-word; }
+    .opt-tag {
+      margin-left: auto; padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .opt-tag.ok { background: #d1fae5; color: var(--emerald-dark); }
+    .opt-tag.bad { background: #ffe4e6; color: var(--rose-dark); }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      border-radius: 12px; padding: 14px 16px;
+      font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .feedback-banner.ok {
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: #065f46;
+    }
+    .feedback-banner.bad {
+      background: var(--rose-bg); border: 1px solid var(--rose-border); color: #9f1239;
+    }
+
+    /* Nav Controls */
+    .q-footer {
+      padding-top: 14px; border-top: 1px solid var(--slate-100);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .q-footer-right { display: flex; align-items: center; gap: 10px; }
+    .kbd-hint {
+      display: none; text-align: center; font-size: 12px; color: var(--text-soft);
+    }
+    .kbd-hint kbd {
+      padding: 2px 6px; border-radius: 4px; background: var(--slate-100);
+      color: #475569; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    }
+    @media (min-width: 640px) { .kbd-hint { display: block; } }
+
+    /* Sidebar Navigator */
+    .nav-card { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .nav-head { display: flex; align-items: center; justify-content: space-between; }
+    .nav-title { font-size: 14px; font-weight: 700; }
+    .nav-range { font-size: 12px; color: var(--text-muted); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .nav-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    .nav-dot {
+      height: 36px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--slate-100); color: #475569;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .nav-dot:hover { background: #e2e8f0; }
+    .nav-dot.current {
+      background: var(--indigo); border-color: var(--indigo); color: #fff;
+      box-shadow: 0 0 0 2px #c7d2fe;
+    }
+    .nav-dot.answered { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-dark); }
+    .nav-dot.ok { background: #d1fae5; border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .nav-dot.bad { background: #ffe4e6; border-color: var(--rose-border); color: var(--rose-dark); }
+
+    .nav-legend {
+      padding-top: 12px; border-top: 1px solid var(--slate-100);
+      display: flex; flex-wrap: wrap; gap: 10px 14px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Results View */
+    .result-card { padding: 24px; }
+    @media (min-width: 640px) { .result-card { padding: 32px; } }
+    .result-top {
+      display: flex; flex-direction: column; gap: 20px; justify-content: space-between;
+    }
+    @media (min-width: 768px) {
+      .result-top { flex-direction: row; align-items: center; }
+    }
+    .result-headline { font-size: 24px; font-weight: 800; margin-top: 8px; }
+    @media (min-width: 640px) { .result-headline { font-size: 28px; } }
+    .result-sub { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; margin-top: 24px;
+    }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    .kpi {
+      border-radius: 12px; padding: 16px; border: 1px solid var(--border);
+    }
+    .kpi-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .kpi-note { font-size: 11px; margin-top: 4px; }
+    .kpi.ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .kpi.bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-dark); }
+    .kpi.pct { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-dark); }
+    .kpi.time { background: var(--slate-50); border-color: var(--border); color: var(--slate-800); }
+
+    .dist-bar {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--slate-100);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .dist-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dist-pill {
+      padding: 4px 10px; border-radius: 8px; background: var(--slate-100);
+      color: #334155; font-weight: 600;
+    }
+
+    /* Review Section */
+    .review-card { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) { .review-card { padding: 24px; } }
+    .review-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-item {
+      border-radius: 12px; padding: 16px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .review-item.ok { border-color: var(--emerald-border); background: rgba(236, 253, 245, 0.5); }
+    .review-item.bad { border-color: var(--rose-border); background: rgba(255, 241, 242, 0.5); }
+    .review-q-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .review-q { font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .review-ans { font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+    .review-ans .lbl { color: var(--text-muted); }
+    .review-ans .ok-txt { color: var(--emerald-dark); font-weight: 600; }
+    .review-ans .bad-txt { color: var(--rose-dark); font-weight: 600; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 440px;
+      box-shadow: var(--shadow-xl); overflow: hidden;
+    }
+    .modal-box.wide { max-width: 520px; max-height: 82vh; display: flex; flex-direction: column; }
+    .modal-pad { padding: 22px; }
+    .modal-head {
+      padding: 18px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--slate-100);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .history-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--slate-50);
+    }
+    .hide-xs { display: none; }
+    @media (min-width: 640px) { .hide-xs { display: inline; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Nazariy elektrotexnika</div>
+          <div class="brand-sub">300 ta savoldan tasodifiy 30 talik test</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="timer-pill" class="timer-pill tabular">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <button id="btn-history" type="button" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span class="hide-xs">Natijalar</span>
+          <span id="history-badge" class="badge-count hidden">0</span>
+        </button>
+
+        <button id="btn-new-quiz-top" type="button" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>Yangi test</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- QUIZ VIEW -->
+    <section id="quiz-view" class="stack-md">
+
+      <!-- Progress Strip -->
+      <div class="card progress-card">
+        <div class="progress-top">
+          <div class="meta-group">
+            <span id="quiz-type-badge" class="pill pill-indigo">30 talik tasodifiy test</span>
+            <span id="answered-counter" class="answered-text">Belgilandi: <strong>0 / 30</strong></span>
+            <span id="live-score-pill" class="live-score">
+              <span class="ok">To'g'ri: <strong id="live-correct">0</strong></span>
+              <span class="sep">|</span>
+              <span class="bad">Noto'g'ri: <strong id="live-wrong">0</strong></span>
+            </span>
+          </div>
+
+          <div class="segmented">
+            <button id="mode-instant-btn" type="button" class="seg-btn active">Tezkor tekshiruv</button>
+            <button id="mode-exam-btn" type="button" class="seg-btn">Imtihon rejimi</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Main Quiz Grid -->
+      <div class="quiz-grid">
+
+        <!-- Question Card -->
+        <div id="question-card" class="card q-card">
+          <div class="q-header">
+            <div class="q-badges">
+              <span id="q-number-badge" class="q-num-badge">Savol 1 / 30</span>
+              <span id="q-bank-id" class="q-bank-badge">Baza #1</span>
+            </div>
+            <div class="mobile-timer tabular">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="timer-display-mobile">00:00</span>
+            </div>
+          </div>
+
+          <h2 id="question-text" class="q-title">Savol yuklanmoqda...</h2>
+
+          <div id="options-list" class="options-list"></div>
+
+          <div id="instant-feedback" class="feedback-banner hidden"></div>
+
+          <div class="q-footer">
+            <button id="btn-prev" type="button" class="btn btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Oldingi</span>
+            </button>
+
+            <div class="q-footer-right">
+              <button id="btn-next" type="button" class="btn btn-dark">
+                <span>Keyingi</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+
+              <button id="btn-finish" type="button" class="btn btn-emerald">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Yakunlash</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="kbd-hint">
+            Tezkor tugmalar: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> tanlash &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> savollar bo'ylab o'tish
+          </p>
+        </div>
+
+        <!-- Navigator Sidebar -->
+        <aside class="card nav-card">
+          <div class="nav-head">
+            <h3 class="nav-title">Savollar xaritasi</h3>
+            <span id="nav-legend-text" class="nav-range">1–30</span>
+          </div>
+
+          <div id="question-grid" class="nav-grid"></div>
+
+          <div id="nav-legend" class="nav-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Joriy</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#d1fae5;border:1px solid #6ee7b7;"></span>To'g'ri</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#ffe4e6;border:1px solid #fda4af;"></span>Noto'g'ri</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f1f5f9;border:1px solid #cbd5e1;"></span>Bo'sh</span>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="results-view" class="hidden stack-md">
+      <div class="card result-card">
+        <div class="result-top">
+          <div>
+            <span id="result-badge" class="pill pill-emerald">Test yakunlandi</span>
+            <h2 id="result-headline" class="result-headline">0 ta to'g'ri, 0 ta xato (0%)</h2>
+            <p id="result-subtitle" class="result-sub">Barcha variantlar A, B, C, D bo'ylab tasodifiy aralashtirildi.</p>
+          </div>
+          <div class="result-actions">
+            <button id="btn-retry-wrong" type="button" class="btn btn-rose-soft hidden">Xatolarni qayta ishlash</button>
+            <button id="btn-new-quiz-result" type="button" class="btn btn-primary">Yangi 30 talik random test</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi ok">
+            <div class="kpi-label"><span>To'g'ri</span><span>&#10004;</span></div>
+            <div id="stat-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi bad">
+            <div class="kpi-label"><span>Xato</span><span>&#10006;</span></div>
+            <div id="stat-wrong" class="kpi-val">0</div>
+            <div id="stat-unanswered-note" class="kpi-note hidden"></div>
+          </div>
+          <div class="kpi pct">
+            <div class="kpi-label"><span>Foiz</span><span>%</span></div>
+            <div id="stat-percent" class="kpi-val">0%</div>
+          </div>
+          <div class="kpi time">
+            <div class="kpi-label"><span>Vaqt</span><span>&#9201;</span></div>
+            <div id="stat-time" class="kpi-val tabular">00:00</div>
+          </div>
+        </div>
+
+        <div class="dist-bar">
+          <span style="font-weight:500;">Ushbu testda to'g'ri javoblarning harflar bo'yicha taqsimoti:</span>
+          <div id="letter-distribution" class="dist-pills"></div>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <div class="review-head">
+          <h3 style="font-size:17px;font-weight:700;">Savollar tahlili</h3>
+          <div class="segmented">
+            <button id="filter-all" type="button" class="seg-btn active">Barchasi</button>
+            <button id="filter-wrong" type="button" class="seg-btn">Xatolar</button>
+            <button id="filter-correct" type="button" class="seg-btn">To'g'rilar</button>
+          </div>
+        </div>
+        <div id="review-list" class="stack-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Finish Confirmation Modal -->
+  <div id="finish-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-pad stack-sm">
+        <h3 style="font-size:16px;font-weight:700;">Testni yakunlaysizmi?</h3>
+        <p id="finish-modal-msg" style="font-size:14px;color:var(--text-muted);">
+          Ba'zi savollar hali belgilanmagan. Belgilanmagan savollar xato deb hisoblanadi.
+        </p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+          <button id="modal-cancel-finish" type="button" class="btn btn-outline">Davom etish</button>
+          <button id="modal-confirm-finish" type="button" class="btn btn-emerald">Baribir yakunlash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="history-modal" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:16px;font-weight:700;">Avvalgi natijalar</h3>
+          <p style="font-size:12px;color:var(--text-muted);">Oxirgi yakunlangan testlar tarixi</p>
+        </div>
+        <button id="modal-close-history" type="button" class="btn btn-outline" style="padding:6px 10px;" aria-label="Yopish">&#10005;</button>
+      </div>
+      <div id="history-list" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="btn-clear-history" type="button" style="font-size:12px;font-weight:600;color:var(--rose);">Tarixni tozalash</button>
+        <button id="btn-close-history-footer" type="button" class="btn btn-dark" style="font-size:12px;">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [{"id": 1, "q": "Elektr zanjiri nima?", "options": ["Elektr toki o&#x27;tishi uchun yopiq yo&#x27;l hosil qiluvchi elementlar majmui", "Faqat rezistorlar to&#x27;plami", "Faqat magnit maydon manbai", "Faqat kuchlanish o&#x27;lchash asbobi"]}, {"id": 2, "q": "Tok kuchi birligi qaysi?", "options": ["Amper", "Volt", "Om", "Farad"]}, {"id": 3, "q": "Kuchlanish birligi qaysi?", "options": ["Volt", "Amper", "Om", "Kulon"]}, {"id": 4, "q": "Quvvat birligi qaysi?", "options": ["Vatt", "Joul", "Kulon", "Om"]}, {"id": 5, "q": "Energiya birligi qaysi?", "options": ["Joul", "Vatt", "Amper", "Farad"]}, {"id": 6, "q": "Zaryad birligi qaysi?", "options": ["Kulon", "Amper", "Volt", "Om"]}, {"id": 7, "q": "Qarshilik birligi qaysi?", "options": ["Om", "Farad", "Genri", "Volt"]}, {"id": 8, "q": "Sig&#x27;im birligi qaysi?", "options": ["Farad", "Om", "Genri", "Amper"]}, {"id": 9, "q": "Induktivlik birligi qaysi?", "options": ["Genri", "Farad", "Om", "Vatt"]}, {"id": 10, "q": "Om qonuni qaysi ko&#x27;rinishda yoziladi?", "options": ["I = U / R", "I = U · R", "I = R / U", "U = I / R"]}, {"id": 11, "q": "Rezistorda quvvat qaysi formula bilan topiladi?", "options": ["P = I²·R", "P = I / R", "P = R / I²", "P = U / I"]}, {"id": 12, "q": "Energiya quvvat orqali qanday ifodalanadi?", "options": ["W = P·t", "W = P / t", "W = t / P", "W = P + t"]}, {"id": 13, "q": "Zaryad tok orqali qanday ifodalanadi?", "options": ["q = I·t", "q = I / t", "q = U·t", "q = R·t"]}, {"id": 14, "q": "Elektr toki qanday ta&#x27;riflanadi?", "options": ["Zaryadlarning tartibli harakati, vaqt birligida o&#x27;tgan zaryad", "Kuchlanish o&#x27;lchovi", "Qarshilik miqdori", "Quvvat manbai"]}, {"id": 15, "q": "Rezistorning asosiy xususiyati nima?", "options": ["Energiyani issiqlikka aylantiradi", "Energiyani magnit maydonda to&#x27;playdi", "Energiyani elektr maydonida to&#x27;playdi", "O&#x27;zi energiya manbai"]}, {"id": 16, "q": "Kondensator energiyani qayerda to&#x27;playdi?", "options": ["Elektr maydonida", "Magnit maydonida", "Issiqlik ko&#x27;rinishida", "Kimyoviy shaklda"]}, {"id": 17, "q": "Induktiv element energiyani qayerda to&#x27;playdi?", "options": ["Magnit maydonida", "Elektr maydonida", "Issiqlik ko&#x27;rinishida", "Energiyani to&#x27;plamaydi"]}, {"id": 18, "q": "Ideal kuchlanish manbai qanday xususiyatga ega?", "options": ["Yuklamaga bog&#x27;liq bo&#x27;lmagan doimiy kuchlanish beradi", "Yuklamaga bog&#x27;liq bo&#x27;lmagan doimiy tok beradi", "Qarshiligi cheksiz", "Qisqa tutashuvda ham kuchlanish nolga teng"]}, {"id": 19, "q": "Ideal tok manbai qanday xususiyatga ega?", "options": ["Yuklamaga bog&#x27;liq bo&#x27;lmagan doimiy tok beradi", "Yuklamaga bog&#x27;liq bo&#x27;lmagan doimiy kuchlanish beradi", "Har doim qisqa tutashuv holatida ishlaydi", "Ochiq zanjirda tok nolga teng"]}, {"id": 20, "q": "Ketma-ket ulangan rezistorlarning umumiy qarshiligi qanday?", "options": ["R = R1 + R2 + ...", "1/R = 1/R1 + 1/R2 + ...", "R = R1 · R2", "R = R1 / R2"]}, {"id": 21, "q": "Parallel ulangan rezistorlarning umumiy qarshiligi qanday topiladi?", "options": ["1/R = Σ(1/Ri)", "R = Σ Ri", "R = R1 + R2", "R = R1 · R2"]}, {"id": 22, "q": "Ikki parallel rezistorning umumiy qarshiligi qaysi formula bilan topiladi?", "options": ["R = R1·R2 / (R1 + R2)", "R = R1 + R2", "R = R1 / R2", "R = (R1 + R2) / (R1·R2)"]}, {"id": 23, "q": "Kirxgofning toklar qonuni nimani ifodalaydi?", "options": ["Tugunda toklarning algebraik yig&#x27;indisi nolga teng", "Konturda EYuK yig&#x27;indisi nolga teng", "Tokning kvadrati yig&#x27;indisi nolga teng", "Potensiallar yig&#x27;indisi nolga teng"]}, {"id": 24, "q": "Kirxgofning kuchlanishlar qonuni nimani ifodalaydi?", "options": ["Konturda kuchlanishlarning algebraik yig&#x27;indisi nolga teng", "Tugunda toklarning yig&#x27;indisi nolga teng", "Umumiy quvvat nolga teng", "Tokning yo&#x27;nalishi o&#x27;zgarmaydi"]}, {"id": 25, "q": "Kontur toklari usuli qaysi qonunga asoslanadi?", "options": ["Kirxgofning kuchlanishlar qonuniga", "Faqat Om qonuniga", "Faradey qonuniga", "Lenz qonuniga"]}, {"id": 26, "q": "Tugun potensiallari usuli qaysi qonunga asoslanadi?", "options": ["Kirxgofning toklar qonuniga", "Faqat Om qonuniga", "Faradey qonuniga", "Joul-Lenz qonuniga"]}, {"id": 27, "q": "Superpozitsiya prinsipi qaysi zanjirlarga qo&#x27;llaniladi?", "options": ["Chiziqli zanjirlarga", "Nochiziqli zanjirlarga", "Faqat kuchlanish manbai bo&#x27;lgan zanjirlarga", "Faqat quvvat bo&#x27;yicha"]}, {"id": 28, "q": "Superpozitsiya usulida kuchlanish manbai qanday almashtiriladi?", "options": ["Qisqa tutashuv bilan", "Ochiq zanjir bilan", "Rezistor bilan", "O&#x27;zgarishsiz qoldiriladi"]}, {"id": 29, "q": "Superpozitsiya usulida tok manbai qanday almashtiriladi?", "options": ["Ochiq zanjir bilan", "Qisqa tutashuv bilan", "Kuchlanish manbai bilan", "Rezistor bilan"]}, {"id": 30, "q": "Ekvivalent generator (Tevenen) usulida murakkab zanjir qanday almashtiriladi?", "options": ["E va ichki qarshiligi ketma-ket ulangan oddiy sxema bilan", "Faqat tok manbai bilan", "Faqat rezistor bilan", "Faqat kondensator bilan"]}, {"id": 31, "q": "Tevenen usulida EYuK (E) qanday aniqlanadi?", "options": ["Ochiq zanjirdagi kuchlanish bo&#x27;yicha", "Qisqa tutashuv toki bo&#x27;yicha", "Yuklama toki bo&#x27;yicha", "Quvvat bo&#x27;yicha"]}, {"id": 32, "q": "Tevenen usulida ichki qarshilik qanday aniqlanadi?", "options": ["Barcha manbalar o&#x27;chirilganda, kirish qarshiligi bo&#x27;yicha", "Qisqa tutashuv toki bo&#x27;yicha", "Yuklama qarshiligi bo&#x27;yicha", "Nolga teng deb olinadi"]}, {"id": 33, "q": "Nortonning ekvivalent sxemasi qanday tuzilgan?", "options": ["Tok manbai va parallel qarshilik", "Kuchlanish manbai va ketma-ket qarshilik", "Faqat qisqa tutashuv", "Faqat ochiq zanjir"]}, {"id": 34, "q": "Yuklamaga maksimal quvvat uzatish sharti qaysi?", "options": ["Yuklama qarshiligi ichki qarshilikka teng bo&#x27;lishi", "Yuklama qarshiligi nolga teng bo&#x27;lishi", "Yuklama qarshiligi cheksiz bo&#x27;lishi", "Tok nolga teng bo&#x27;lishi"]}, {"id": 35, "q": "Quvvat uzatishda FIK qanday aniqlanadi?", "options": ["Yuklamada ajralgan quvvat / manba quvvati", "Manba quvvati / yuklama quvvati", "Doim 1 ga teng", "Doim 0 ga teng"]}, {"id": 36, "q": "Ichki qarshilikli manbada maksimal quvvat uzatilganda FIK qanday bo&#x27;ladi?", "options": ["50 %", "100 %", "0 %", "25 %"]}, {"id": 37, "q": "Tugun uchun Kirxgof tenglamasi qanday?", "options": ["Tugunga kiruvchi toklar yig&#x27;indisi chiquvchilar yig&#x27;indisiga teng", "Tugunda kuchlanishlar yig&#x27;indisi nolga teng", "Tugunda qarshiliklar yig&#x27;indisi nolga teng", "Tugunda quvvatlar yig&#x27;indisi cheksiz"]}, {"id": 38, "q": "Qisqa tutashuvda qarshilikdagi kuchlanish qanday bo&#x27;ladi?", "options": ["Nolga teng", "Cheksiz", "Manba kuchlanishiga teng", "1 V ga teng"]}, {"id": 39, "q": "Ochiq zanjirda tok qanday bo&#x27;ladi?", "options": ["Nolga teng", "Cheksiz", "U / R ga teng", "EYuKga teng"]}, {"id": 40, "q": "Potensial nolining tanlangan nuqtasi qanday ataladi?", "options": ["Referens (yoki yer) nuqtasi", "Har doim musbat nuqta", "Har doim manfiy nuqta", "Tanlanmaydi"]}, {"id": 41, "q": "Kuchlanish nima?", "options": ["Ikki nuqta potensiallari farqi", "Tok va qarshilik ko&#x27;paytmasi", "Tokning vaqt bo&#x27;yicha hosilasi", "Quvvat va vaqt ko&#x27;paytmasi"]}, {"id": 42, "q": "Tok yo&#x27;nalishi qanday qabul qilinadi?", "options": ["Musbat zaryadlarning harakat yo&#x27;nalishi bo&#x27;yicha", "Manfiy zaryadlarning harakat yo&#x27;nalishi bo&#x27;yicha", "Har doim soat strelkasi bo&#x27;yicha", "Tasodifiy"]}, {"id": 43, "q": "Tok zichligi qanday aniqlanadi?", "options": ["J = I / S", "J = I · S", "J = S / I", "J = I + S"]}, {"id": 44, "q": "RC zanjirda vaqt doimiysi qanday?", "options": ["τ = RC", "τ = R / C", "τ = L / R", "τ = 1 / RC"]}, {"id": 45, "q": "RL zanjirda vaqt doimiysi qanday?", "options": ["τ = L / R", "τ = R · L", "τ = R / L", "τ = C / R"]}, {"id": 46, "q": "O&#x27;zgarmas tok barqaror holatida kondensator orqali tok qanday bo&#x27;ladi?", "options": ["Nolga teng", "Maksimal", "U / R ga teng", "Cheksiz"]}, {"id": 47, "q": "O&#x27;zgarmas tok barqaror holatida induktivlikdagi kuchlanish qanday bo&#x27;ladi?", "options": ["Nolga teng", "Manba EYuKiga teng", "Maksimal", "Cheksiz"]}, {"id": 48, "q": "Kondensatorda to&#x27;plangan energiya qaysi formula bilan topiladi?", "options": ["W = C·U² / 2", "W = C·U", "W = C / U²", "W = 2·C·U"]}, {"id": 49, "q": "Induktivlikda to&#x27;plangan energiya qaysi formula bilan topiladi?", "options": ["W = L·I² / 2", "W = L·I", "W = L / I²", "W = 2·L·I"]}, {"id": 50, "q": "Sig&#x27;im toki qaysi formula bilan ifodalanadi?", "options": ["i = C · du/dt", "i = L · du/dt", "u = C · di/dt", "i = R · du/dt"]}, {"id": 51, "q": "Induktivlik kuchlanishi qaysi formula bilan ifodalanadi?", "options": ["u = L · di/dt", "u = L / di", "i = L · di/dt", "u = L · i"]}, {"id": 52, "q": "Ideal induktivlikda tok qanday o&#x27;zgaradi?", "options": ["Keskin sakramaydi, uzluksiz o&#x27;zgaradi", "Keskin sakraydi", "Doim nolga teng", "Cheksizga intiladi"]}, {"id": 53, "q": "Ideal sig&#x27;imda kuchlanish qanday o&#x27;zgaradi?", "options": ["Keskin sakramaydi, uzluksiz o&#x27;zgaradi", "Keskin sakraydi", "Doim nolga teng", "Cheksizga intiladi"]}, {"id": 54, "q": "Parallel ulangan kondensatorlarning umumiy sig&#x27;imi qanday topiladi?", "options": ["C = C1 + C2", "1/C = 1/C1 + 1/C2", "C = C1·C2 / (C1 + C2)", "C = C1 - C2"]}, {"id": 55, "q": "Ketma-ket ulangan kondensatorlarning umumiy sig&#x27;imi qanday topiladi?", "options": ["1/C = 1/C1 + 1/C2", "C = C1 + C2", "C = C1·C2", "C = C1 / C2"]}, {"id": 56, "q": "Ketma-ket ulangan induktivliklar (o&#x27;zaro induksiyasiz) qanday qo&#x27;shiladi?", "options": ["L = L1 + L2", "1/L = 1/L1 + 1/L2", "L = L1·L2", "L = L1 - L2"]}, {"id": 57, "q": "Parallel ulangan induktivliklar qanday qo&#x27;shiladi?", "options": ["1/L = 1/L1 + 1/L2", "L = L1 + L2", "L = L1·L2", "L = L1 / L2"]}, {"id": 58, "q": "Kirxgof tokning qonuni qaysi ko&#x27;rinishda yoziladi?", "options": ["Σi = 0", "Σu = 0", "ΣR = 0", "ΣP = 0"]}, {"id": 59, "q": "Kirxgof kuchlanishlar qonuni qaysi ko&#x27;rinishda yoziladi?", "options": ["Σu = 0", "Σi = 0", "ΣR = 0", "ΣI = E"]}, {"id": 60, "q": "Potensialning fizik ma&#x27;nosi nima?", "options": ["Birlik musbat zaryadning potensial energiyasi", "Tokning kattaligi", "Qarshilik qiymati", "Quvvat birligi"]}, {"id": 61, "q": "R, L, C elementlari qanday elementlar deb ataladi?", "options": ["Passiv elementlar", "Aktiv elementlar", "Ikkalasi ham emas", "Manbalar"]}, {"id": 62, "q": "Aktiv element qaysi?", "options": ["EYuK manbai", "Rezistor", "Kondensator", "Induktivlik"]}, {"id": 63, "q": "Rezistor uchun nominal quvvat nimani anglatadi?", "options": ["Issiqlik ko&#x27;rinishida tarqala oladigan maksimal quvvat", "Eng kichik quvvat", "Cheksiz quvvat", "Nolga teng quvvat"]}, {"id": 64, "q": "O&#x27;tkazgichning qarshiligi qaysi formula bilan topiladi?", "options": ["R = ρ·l / S", "R = ρ·S / l", "R = ρ·l·S", "R = S / (ρ·l)"]}, {"id": 65, "q": "Metall o&#x27;tkazgichda harorat ortganda qarshilik qanday o&#x27;zgaradi?", "options": ["Ortadi", "Kamayadi", "O&#x27;zgarmaydi", "Nolga intiladi"]}, {"id": 66, "q": "Yarimo&#x27;tkazgichda harorat ortganda qarshilik qanday o&#x27;zgaradi?", "options": ["Kamayadi", "Ortadi", "O&#x27;zgarmaydi", "Cheksizga intiladi"]}, {"id": 67, "q": "Ideal ulash simining qarshiligi qancha?", "options": ["Nolga teng", "Cheksiz", "1 Om", "10 Om"]}, {"id": 68, "q": "Qisqa tutashuvda qanday holat bo&#x27;ladi?", "options": ["Kuchlanish nolga teng", "Tok nolga teng", "Qarshilik cheksiz", "Kuchlanish cheksiz"]}, {"id": 69, "q": "Ochiq zanjirda qanday holat bo&#x27;ladi?", "options": ["Tok nolga teng", "Kuchlanish nolga teng", "Qarshilik nolga teng", "Quvvat cheksiz"]}, {"id": 70, "q": "Manba elementi qachon quvvat beradi?", "options": ["Tok EYuK yo&#x27;nalishi bilan mos bo&#x27;lganda", "Har doim", "Hech qachon", "Tok nolga teng bo&#x27;lganda"]}, {"id": 71, "q": "O&#x27;zgarmas tok zanjirida barqaror holatda sig&#x27;im qanday ishlaydi?", "options": ["Tok o&#x27;tkazmaydi", "Tok o&#x27;tkazadi", "Kichik qarshilik sifatida ishlaydi", "Manba sifatida ishlaydi"]}, {"id": 72, "q": "O&#x27;zgarmas tok zanjirida induktivlikning qarshiligi qanday?", "options": ["Nolga yaqin (faqat sim qarshiligi)", "Cheksiz", "1 Om", "10 Om"]}, {"id": 73, "q": "Zanjir qismi uchun Om qonuni qanday yoziladi?", "options": ["U = I·R", "U = I / R", "U = R / I", "U = I²·R"]}, {"id": 74, "q": "Rezistorda kuchlanish tushuvi qanday topiladi?", "options": ["Tok va qarshilik ko&#x27;paytmasi", "Tok va qarshilik nisbati", "Qarshilik va tok nisbati", "Tok kvadrati"]}, {"id": 75, "q": "Elektr zanjiridagi tugun nima?", "options": ["Uchta yoki undan ko&#x27;p tarmoq tutashgan nuqta", "Faqat bitta element", "Faqat manba", "Faqat yerga ulangan nuqta"]}, {"id": 76, "q": "To&#x27;rtqutblik nima?", "options": ["Ikki kirish va ikki chiqish qismli elektr zanjir", "To&#x27;rtta rezistordan iborat zanjir", "To&#x27;rtta manbadan iborat zanjir", "To&#x27;rtta sig&#x27;imdan iborat zanjir"]}, {"id": 77, "q": "Z-parametrlar qanday aniqlanadi?", "options": ["Impedans parametrlari, ochiq zanjir sinovi orqali", "O&#x27;tkazuvchanlik parametrlari, qisqa tutashuv sinovi orqali", "Gibrid parametrlar, aralash sinov orqali", "Faqat kuchlanish bo&#x27;yicha"]}, {"id": 78, "q": "Y-parametrlar qanday aniqlanadi?", "options": ["O&#x27;tkazuvchanlik parametrlari, qisqa tutashuv sinovi orqali", "Impedans parametrlari, ochiq zanjir sinovi orqali", "Faqat tok bo&#x27;yicha", "Faqat quvvat bo&#x27;yicha"]}, {"id": 79, "q": "Passiv to&#x27;rtqutblik uchun qanday munosabat o&#x27;rinli?", "options": ["Z12 = Z21", "Z11 = Z22", "Z12 = -Z21", "Z11 = 0"]}, {"id": 80, "q": "Simmetrik to&#x27;rtqutblik uchun qanday shart bajariladi?", "options": ["Z11 = Z22", "Z12 = 0", "Z11 = -Z22", "Z21 = 0"]}, {"id": 81, "q": "Passiv to&#x27;rtqutblik uchun ABCD (uzatish) parametrlari qanday bog&#x27;langan?", "options": ["AD - BC = 1", "AD + BC = 1", "A + D = 0", "AB = CD"]}, {"id": 82, "q": "T-sxemali ekvivalent to&#x27;rtqutblikda nechta element bor?", "options": ["3 ta element (Z1, Z2, Z3)", "2 ta element", "1 ta element", "4 ta element"]}, {"id": 83, "q": "Filtr nima?", "options": ["Ma&#x27;lum chastota diapazonidagi signalni o&#x27;tkazadigan to&#x27;rtqutblik", "Tok manbai", "Rezistor", "Tokni o&#x27;lchash asbobi"]}, {"id": 84, "q": "Past chastotali filtr (LPF) nima qiladi?", "options": ["Past chastotali signallarni o&#x27;tkazadi", "Yuqori chastotali signallarni o&#x27;tkazadi", "Faqat o&#x27;zgarmas tokni o&#x27;tkazadi", "Hamma chastotalarni o&#x27;tkazadi"]}, {"id": 85, "q": "Yuqori chastotali filtr (HPF) nima qiladi?", "options": ["Yuqori chastotali signallarni o&#x27;tkazadi", "Past chastotali signallarni o&#x27;tkazadi", "Hamma signallarni to&#x27;sadi", "Faqat o&#x27;zgarmas tokni o&#x27;tkazadi"]}, {"id": 86, "q": "Polosali filtr (BPF) nima qiladi?", "options": ["Berilgan chastota polosasini o&#x27;tkazadi", "Hech qanday chastotani o&#x27;tkazmaydi", "Faqat chastota nolini o&#x27;tkazadi", "Faqat yuqori chastotalarni to&#x27;sadi"]}, {"id": 87, "q": "Kesish chastotasi qanday ta&#x27;riflanadi?", "options": ["Signal quvvati yarmiga (-3 dB) tushadigan chastota", "Nolga teng chastota", "Cheksiz chastota", "Tasodifiy chastota"]}, {"id": 88, "q": "RC past chastotali filtrning kesish chastotasi qaysi formula bilan topiladi?", "options": ["f<sub>c</sub> = 1 / (2π·R·C)", "f<sub>c</sub> = 2π·R·C", "f<sub>c</sub>= R·C", "f<sub>c</sub> = 1 / (R·C)"]}, {"id": 89, "q": "LC elementlardan tuzilgan filtrlar qanday xususiyatga ega?", "options": ["Kam yo&#x27;qotishli", "Faqat rezistiv", "Faqat manba bilan ishlaydi", "Hech qanday xususiyatga ega emas"]}, {"id": 90, "q": "Filtrning o&#x27;tkazish polosasi nima?", "options": ["Signal kam susayadigan chastotalar oralig&#x27;i", "Signal to&#x27;liq to&#x27;sadigan chastotalar oralig&#x27;i", "Faqat nol chastota", "Cheksiz chastotalar"]}, {"id": 91, "q": "Bir jinsli liniya nima?", "options": ["Parametrlari uzunlik bo&#x27;yicha tekis taqsimlangan liniya", "Parametrlari tasodifiy taqsimlangan liniya", "Faqat rezistordan iborat liniya", "Nolga teng parametrli liniya"]}, {"id": 92, "q": "Yugurma to&#x27;lqin nima?", "options": ["Energiyani bir yo&#x27;nalishda tashiydigan to&#x27;lqin", "Turg&#x27;un joyda qoladigan to&#x27;lqin", "Nolga teng to&#x27;lqin", "Cheksiz amplitudali to&#x27;lqin"]}, {"id": 93, "q": "Turg&#x27;un to&#x27;lqin nima?", "options": ["Ikki yo&#x27;nalishdagi to&#x27;lqinlarning superpozitsiyasi", "Bitta yo&#x27;nalishda tarqaladigan to&#x27;lqin", "Nolga teng to&#x27;lqin", "Chiziqli bo&#x27;lmagan liniyadagi to&#x27;lqin"]}, {"id": 94, "q": "Tekis liniyada to&#x27;lqin tezligi qaysi formula bilan topiladi?", "options": ["v = 1 / √(L·C)", "v = √(L·C)", "v = L·C", "v = 1 / (L·C)"]}, {"id": 95, "q": "Liniyaning xarakteristik qarshiligi qanday topiladi?", "options": ["Z0 = √(L / C)", "Z0 = √(C / L)", "Z0 = L·C", "Z0 = R"]}, {"id": 96, "q": "Qisqa tutashgan liniyaning kirish qarshiligi qanday?", "options": ["Z<sub>kir</sub>= j·Z0·tan(βl)", "Z<sub>kir</sub>= 0", "Z<sub>kir</sub>= cheksiz", "Z<sub>kir</sub>= Z0"]}, {"id": 97, "q": "Ochiq uchli liniyaning kirish qarshiligi qanday?", "options": ["Z<sub>kir</sub>= -j·Z0·cot(βl)", "Z<sub>kir</sub>= j·Z0·tan(βl)", "Z<sub>kir</sub> = Z0", "Z<sub>kir</sub> = 0"]}, {"id": 98, "q": "Liniya telegrafchi tenglamalarida kuchlanish o&#x27;zgarishi qanday ifodalanadi?", "options": ["-∂u/∂x = R·i + L·∂i/∂t", "∂u/∂x = 0", "∂i/∂x = 0", "u = i·R"]}, {"id": 99, "q": "Yo&#x27;qotishsiz liniyada (R = G = 0) xarakteristik qarshilik qanday bo&#x27;ladi?", "options": ["Haqiqiy son", "Mavhum son", "Nolga teng", "Cheksiz"]}, {"id": 100, "q": "Yo&#x27;qotishsiz liniyada faza doimiysi qanday?", "options": ["β = ω·√(L·C)", "β = ω / √(L·C)", "β = L·C", "β = 0"]}, {"id": 101, "q": "To&#x27;lqin uzunligi faza doimiysi orqali qanday ifodalanadi?", "options": ["λ = 2π / β", "λ = β / 2π", "λ = β", "λ = 0"]}, {"id": 102, "q": "Yuklamadan qaytish koeffitsiyenti qaysi formula bilan topiladi?", "options": ["Γ = (Z<sub>yuk</sub>- Z0) / (Z<sub>yuk</sub>+ Z0)", "Γ = Z<sub>yuk</sub>·Z0", "Γ = Z<sub>yuk</sub> / Z0", "Γ = 0"]}, {"id": 103, "q": "Yuklama liniyaning xarakteristik qarshiligiga teng bo&#x27;lsa (moslashgan), nima bo&#x27;ladi?", "options": ["Qaytish bo&#x27;lmaydi", "To&#x27;liq qaytish bo&#x27;ladi", "Turg&#x27;un to&#x27;lqin hosil bo&#x27;ladi", "Liniya qisqa tutashadi"]}, {"id": 104, "q": "Qisqa tutashgan yuklamada qaytish koeffitsiyenti qancha?", "options": ["Γ = -1", "Γ = +1", "Γ = 0", "Γ = 2"]}, {"id": 105, "q": "Ochiq yuklamada qaytish koeffitsiyenti qancha?", "options": ["Γ = +1", "Γ = -1", "Γ = 0", "Γ = 2"]}, {"id": 106, "q": "Kaskad ulangan to&#x27;rtqutbliklarning uzatish (ABCD) matritsalari qanday birlashtiriladi?", "options": ["Matritsalar ko&#x27;paytmasi bilan", "Matritsalar qo&#x27;shish bilan", "Matritsalar bo&#x27;lish bilan", "Tasodifiy tartibda"]}, {"id": 107, "q": "Ketma-ket ulanishda qaysi parametrlar qo&#x27;shiladi?", "options": ["Z parametrlar", "Y parametrlar", "A parametrlar", "G parametrlar"]}, {"id": 108, "q": "Parallel ulanishda qaysi parametrlar qo&#x27;shiladi?", "options": ["Y parametrlar", "Z parametrlar", "A parametrlar", "H parametrlar"]}, {"id": 109, "q": "Gibrid (H) parametrlar nimani bog&#x27;laydi?", "options": ["Kirish kuchlanishi va tokini, chiqish tokini va kuchlanishini aralash ko&#x27;rinishda", "Faqat qarshiliklarni", "Faqat sig&#x27;imlarni", "Faqat induktivliklarni"]}, {"id": 110, "q": "Tranzistorlarning to&#x27;rtqutblik modelida qaysi parametrlar keng ishlatiladi?", "options": ["Gibrid h-parametrlar", "Faqat sig&#x27;im parametrlari", "Faqat induktivlik parametrlari", "Ulardan foydalanilmaydi"]}, {"id": 111, "q": "Simmetrik T-sxemaning qanday xususiyati bor?", "options": ["Simmetrik to&#x27;rtqutblik hosil qiladi", "Asimmetrik to&#x27;rtqutblik hosil qiladi", "Aktiv element hosil qiladi", "Hech qanday xususiyat yo&#x27;q"]}, {"id": 112, "q": "π-sxemali ekvivalent to&#x27;rtqutblikda qanday joylashuv bo&#x27;ladi?", "options": ["Ikkita shunt element va bitta ketma-ket element", "Ikkita ketma-ket element va bitta shunt element", "Uchta shunt element", "Faqat bitta element"]}, {"id": 113, "q": "Kaskad ulangan filtrlarda kesish chastotalari qanday o&#x27;zaro ta&#x27;sir qiladi?", "options": ["Ta&#x27;sir qiladi, hisobga olinishi kerak", "Umuman ta&#x27;sir qilmaydi", "Faqat chastota nolida ta&#x27;sir qiladi", "Ta&#x27;sir qilmaydi, faqat quvvat ta&#x27;sir qiladi"]}, {"id": 114, "q": "Constant-k filtr nimaga asoslangan?", "options": ["Xarakteristik qarshilikning o&#x27;zgarmas k ko&#x27;paytmasiga", "Faqat rezistiv elementlarga", "Faqat generatorga", "Nolga teng qarshilikka"]}, {"id": 115, "q": "m-hosilali filtr nima uchun ishlatiladi?", "options": ["Kesish yaqinidagi tavsifni yaxshilash uchun", "Faqat rezistiv zanjir uchun", "Hech qanday maqsad uchun emas", "Faqat nolga teng chastota uchun"]}, {"id": 116, "q": "Constant-k filtrning xarakteristik qarshiligi o&#x27;tkazish polosasida qanday bo&#x27;ladi?", "options": ["Haqiqiy son", "Doim mavhum son", "Nolga teng", "Cheksiz"]}, {"id": 117, "q": "Kondensatorning reaktiv qarshiligi qaysi formula bilan topiladi?", "options": ["X<sub>C</sub>= 1 / (ω·C)", "X<sub>C</sub>= ω·C", "X<sub>C</sub>= ω / C", "X<sub>C</sub>= C / ω"]}, {"id": 118, "q": "Induktivlikning reaktiv qarshiligi qaysi formula bilan topiladi?", "options": ["X<sub>L</sub>= ω·L", "X<sub>L</sub>= 1 / (ω·L)", "X<sub>L</sub>= ω·C", "X<sub>L</sub> = ω"]}, {"id": 119, "q": "LC zanjirning rezonans chastotasi qaysi formula bilan topiladi?", "options": ["f0 = 1 / (2π·√(L·C))", "f0 = 2π·√(L·C)", "f0 = √(L·C)", "f0 = L·C"]}, {"id": 120, "q": "Seriya rezonansda zanjir impedansi qanday bo&#x27;ladi?", "options": ["Minimal (faqat aktiv qarshilik)", "Maksimal", "Cheksiz", "Nolga teng"]}, {"id": 121, "q": "Parallel rezonansda zanjir impedansi qanday bo&#x27;ladi?", "options": ["Maksimal", "Nolga teng", "Minimal", "Aktiv qarshilikka teng"]}, {"id": 122, "q": "Rezonans egriligining kengligi nimaga bog&#x27;liq?", "options": ["Sifat omili Q ga", "Faqat tokka", "Faqat kuchlanishga", "Hech narsaga"]}, {"id": 123, "q": "Seriya RLC zanjir uchun sifat omili qaysi formula bilan topiladi?", "options": ["Q = (1/R)·√(L/C)", "Q = R·√(C/L)", "Q = R·√(L/C)", "Q = R·L·C"]}, {"id": 124, "q": "Seriya RLC zanjirda o&#x27;tkazish polosasi kengligi qanday?", "options": ["Δω = R / L", "Δω = L / R", "Δω = R·C", "Δω = 1"]}, {"id": 125, "q": "RC yuqori chastotali filtrning kesish chastotasi qanday?", "options": ["f<sub>c</sub>= 1 / (2π·R·C)", "f<sub>c</sub>= 2π·R·C", "f<sub>c</sub>= R·C", "f<sub>c</sub>= 0"]}, {"id": 126, "q": "Tarqoq parametrli zanjir nima?", "options": ["Element o&#x27;lchamlari signal to&#x27;lqin uzunligi bilan solishtiriladigan zanjir", "Element o&#x27;lchamlari to&#x27;lqin uzunligidan ancha kichik zanjir", "Faqat o&#x27;zgarmas tok zanjiri", "Faqat LC zanjiri"]}, {"id": 127, "q": "Parametrlari to&#x27;plangan (lumped) zanjir qachon qo&#x27;llaniladi?", "options": ["Element o&#x27;lchami to&#x27;lqin uzunligidan ancha kichik bo&#x27;lganda", "Element o&#x27;lchami to&#x27;lqin uzunligidan katta bo&#x27;lganda", "Faqat yuqori chastotalarda", "Hech qachon"]}, {"id": 128, "q": "Dispersiya nima?", "options": ["To&#x27;lqin tezligining chastotaga bog&#x27;liqligi", "Hech qanday bog&#x27;liqlik yo&#x27;q", "Faqat o&#x27;zgarmas tokda kuzatiladi", "Faqat kuchlanishga bog&#x27;liqlik"]}, {"id": 129, "q": "Tarqoq parametrli liniya parametrlari qanday birlikda beriladi?", "options": ["Birlik uzunlikka nisbatan", "Umumiy uzunlik uchun", "Vaqt birligiga nisbatan", "Chastota birligiga nisbatan"]}, {"id": 130, "q": "Uzunligi λ/4 bo&#x27;lgan liniyaning kirish qarshiligi qanday topiladi?", "options": ["Z<sub>kir</sub>= Z0² / Z<sub>yuk</sub>", "Z<sub>kir</sub>= Z0 · Z<sub>yuk</sub>", "Z<sub>kir</sub>= Z<sub>yuk</sub>", "Z<sub>kir</sub>= 0"]}, {"id": 131, "q": "Uzunligi λ/2 bo&#x27;lgan liniyaning kirish qarshiligi qanday?", "options": ["Yuklama qarshiligiga teng", "Nolga teng", "Cheksiz", "Z<sub>0</sub> ga teng"]}, {"id": 132, "q": "Faza tezligi qaysi formula bilan topiladi?", "options": ["v = ω / β", "v = β / ω", "v = ω · β", "v = 1 / (ω·β)"]}, {"id": 133, "q": "Guruh tezligi qaysi formula bilan topiladi?", "options": ["v<sub>g</sub>= dω / dβ", "v<sub>g</sub>= ω / β", "v<sub>g</sub>= β · ω", "v<sub>g</sub>= 0"]}, {"id": 134, "q": "To&#x27;rtqutblikda shunt element qanday ulanadi?", "options": ["Parallel", "Ketma-ket", "Yulduz shaklida", "Ochiq holda"]}, {"id": 135, "q": "To&#x27;rtqutblikda ketma-ket element qanday ulanadi?", "options": ["Ketma-ket", "Parallel", "Uchburchak shaklida", "Ochiq holda"]}, {"id": 136, "q": "Ideal transformatorning transformatsiya nisbati qanday?", "options": ["n = N1 / N2", "n = N1 · N2", "n = N1 + N2", "n = 1 / (N1 · N2)"]}, {"id": 137, "q": "Ideal transformatorda kuchlanishlar nisbati qanday?", "options": ["U1 / U2 = N1 / N2", "U1 / U2 = N2 / N1", "U1 · U2 = N1 · N2", "U1 / U2 = 1"]}, {"id": 138, "q": "Ideal transformatorda toklar nisbati qanday?", "options": ["I1 / I2 = N2 / N1", "I1 / I2 = N1 / N2", "I1 · I2 = 1", "I1 = I2"]}, {"id": 139, "q": "Ideal transformatorda quvvat qanday bog&#x27;langan?", "options": ["P1 = P2", "P1 &gt; P2", "P1 &lt; P2", "P = 0"]}, {"id": 140, "q": "Passiv to&#x27;rtqutblikda Z_kir qanday hisoblanadi (yuklama Z_yuk bilan)?", "options": ["Z<sub>kir</sub>= Z11 - Z12·Z21 / (Z22 + Z<sub>yuk</sub>)", "Z<sub>kir</sub>= Z11 + Z22", "Z<sub>kir</sub>= Z<sub>yuk</sub>", "Z<sub>kir</sub>= 0"]}, {"id": 141, "q": "LC kontur tokini cheklaydigan element qaysi?", "options": ["Rezistiv qarshilik", "Faqat kondensator", "Faqat manba", "Hech qanday element"]}, {"id": 142, "q": "Polosali (rezonans) filtr qanday chastotada ishlaydi?", "options": ["Markaziy chastota f0 atrofida o&#x27;tkazadi", "Faqat nolda o&#x27;tkazadi", "Hamma chastotada to&#x27;sadi", "Faqat cheksizda o&#x27;tkazadi"]}, {"id": 143, "q": "Chiqarib tashlovchi (notch) filtr nima qiladi?", "options": ["Ma&#x27;lum chastotani to&#x27;sadi", "Ma&#x27;lum chastotani kuchaytiradi", "Hamma chastotani o&#x27;tkazadi", "Faqat nolni o&#x27;tkazadi"]}, {"id": 144, "q": "O&#x27;tkazish polosasida filtr qanday susaytiradi?", "options": ["Kam susaytiradi", "Juda kuchli susaytiradi", "Cheksiz susaytiradi", "Har doim to&#x27;liq to&#x27;sadi"]}, {"id": 145, "q": "To&#x27;sish polosasi nima?", "options": ["Signal kuchli susayadigan chastotalar oralig&#x27;i", "Signal kuchayadigan chastotalar oralig&#x27;i", "Signal o&#x27;tkaziladigan chastotalar oralig&#x27;i", "Nolga teng chastotalar"]}, {"id": 146, "q": "Dispersiyasiz liniyada faza tezligi qanday?", "options": ["Chastotaga bog&#x27;liq emas", "Chastotaga kuchli bog&#x27;liq", "Nolga teng", "Cheksiz"]}, {"id": 147, "q": "Ketma-ket ulangan to&#x27;rtqutbliklarning umumiy A-parametrlari qanday topiladi?", "options": ["Har bir to&#x27;rtqutblikning A-matritsalari ko&#x27;paytiriladi", "Har bir A-parametr qo&#x27;shiladi", "Har bir A-parametr bo&#x27;linadi", "A-parametrlar hisobga olinmaydi"]}, {"id": 148, "q": "Passiv to&#x27;rtqutblik uchun o&#x27;zaro bog&#x27;liqlik (qaytarlik) qanday?", "options": ["Z12 = Z21", "Z12 = 0", "Z12 = -Z21", "Z11 = Z12"]}, {"id": 149, "q": "Yo&#x27;qotishsiz to&#x27;rtqutblik qanday elementlardan iborat?", "options": ["Ideal reaktiv elementlardan (L, C)", "Faqat rezistorlardan", "Faqat manbalardan", "Faqat diodlardan"]}, {"id": 150, "q": "Liniya oxirida yuklama moslashgan bo&#x27;lsa, tok va kuchlanish to&#x27;lqinlari qanday?", "options": ["Faqat yugurma to&#x27;lqin bo&#x27;ladi", "Turg&#x27;un to&#x27;lqin bo&#x27;ladi", "Nolga teng", "Cheksiz"]}, {"id": 151, "q": "Nochiziqli element nima?", "options": ["Volt-amper xarakteristikasi chiziqli bo&#x27;lmagan element", "Volt-amper xarakteristikasi chiziqli element", "Doim qarshilikka ega element", "Doim induktivlikka ega element"]}, {"id": 152, "q": "Nochiziqli rezistorning statik qarshiligi qaysi formula bilan topiladi?", "options": ["R = U / I", "R = U · I", "R = I / U", "R = dU / dI"]}, {"id": 153, "q": "Nochiziqli rezistorning dinamik qarshiligi qaysi formula bilan topiladi?", "options": ["r = dU / dI", "r = U / I", "r = U · I", "r = I / U"]}, {"id": 154, "q": "Ferromagnit o&#x27;zakda B-H egri chizig&#x27;idagi gisterezis nima?", "options": ["Magnitlanish jarayonining orqaga qaytmasligi, halqa hosil bo&#x27;lishi", "Chiziqli bog&#x27;liqlik", "Nolga teng magnit maydon", "Doimiy magnit induksiya"]}, {"id": 155, "q": "Ferrorezonans nima?", "options": ["Nochiziqli induktivlik va sig&#x27;im orasidagi rezonans", "Faqat chiziqli elementlarda rezonans", "Faqat rezistiv zanjirda rezonans", "Rezonans bo&#x27;lmagan holat"]}, {"id": 156, "q": "Magnit oqimi qaysi formula bilan topiladi?", "options": ["Φ = B·S", "Φ = B / S", "Φ = H·S", "Φ = B·l"]}, {"id": 157, "q": "Magnit induksiya birligi qaysi?", "options": ["Tesla", "Veber", "Genri", "Amper"]}, {"id": 158, "q": "Magnit oqim birligi qaysi?", "options": ["Veber", "Tesla", "Genri", "Farad"]}, {"id": 159, "q": "Magnit maydon kuchlanganligi birligi qaysi?", "options": ["Amper/metr (A/m)", "Tesla (T)", "Veber (Wb)", "Genri (H)"]}, {"id": 160, "q": "Chiziqli muhitda B va H qanday bog&#x27;langan?", "options": ["B = μ·H", "B = H / μ", "B = μ / H", "B = H"]}, {"id": 161, "q": "Magnit zanjir uchun Om qonuni qanday yoziladi?", "options": ["Φ = F / R<sub>m</sub>", "Φ = F · R<sub>m</sub>", "F = Φ / R<sub>m</sub>", "R<sub>m</sub> = Φ · F"]}, {"id": 162, "q": "Magnit yurituvchi kuch qaysi formula bilan topiladi?", "options": ["F = N·I", "F = N / I", "F = I / N", "F = N + I"]}, {"id": 163, "q": "Magnit zanjirning tugunida qanday qonun o&#x27;rinli?", "options": ["Magnit oqimlar algebraik yig&#x27;indisi nolga teng", "Magnit kuchlanishlar yig&#x27;indisi nolga teng", "Magnit qarshiliklar yig&#x27;indisi nolga teng", "Magnit energiyalar yig&#x27;indisi nolga teng"]}, {"id": 164, "q": "Ferromagnit o&#x27;zakda yo&#x27;qotishlarning asosiy turlari qaysilar?", "options": ["Gisterezis va Fuko toklari yo&#x27;qotishlari", "Faqat mis yo&#x27;qotishlari", "Yo&#x27;qotishlar yo&#x27;q", "Faqat dielektrik yo&#x27;qotishlar"]}, {"id": 165, "q": "Fuko toklari nima?", "options": ["O&#x27;zakda induksiyalangan yopiq toklar", "Manbadan keladigan tok", "Rezistordagi tok", "Kondensator toki"]}, {"id": 166, "q": "Ferromagnit materialning magnitlanish egri chizig&#x27;i qanday?", "options": ["B(H) nochiziqli egri chiziq", "To&#x27;g&#x27;ri chiziq", "Doim nol", "Doimiy qiymat"]}, {"id": 167, "q": "Elektrostatik maydonda Gauss qonuni qaysi ko&#x27;rinishda?", "options": ["div D = ρ", "div E = B", "div B = ρ", "rot E = ρ"]}, {"id": 168, "q": "Elektr maydon kuchlanganligi potensial orqali qanday ifodalanadi?", "options": ["E = -grad φ", "E = grad φ", "E = φ", "E = 0"]}, {"id": 169, "q": "Maksvellning birinchi tenglamasi (rot H) qaysi?", "options": ["rot H = J + ∂D/∂t", "rot H = 0", "rot H = -∂B/∂t", "rot H = ρ"]}, {"id": 170, "q": "Maksvellning ikkinchi tenglamasi (rot E) qaysi?", "options": ["rot E = -∂B/∂t", "rot E = ∂B/∂t", "rot E = ρ", "rot E = J"]}, {"id": 171, "q": "Maksvellning magnit oqimi tenglamasi qaysi?", "options": ["div B = 0", "div B = ρ", "div B = J", "div B = 1"]}, {"id": 172, "q": "Elektr induksiya vektori qaysi munosabat bilan bog&#x27;langan?", "options": ["D = ε·E", "D = μ·E", "D = E / ε", "D = ε·H"]}, {"id": 173, "q": "Dielektrik singdiruvchanlik qaysi formula bilan ifodalanadi?", "options": ["ε = ε0 · εr", "ε = μ0 · μr", "ε = ε0 / εr", "ε = εr"]}, {"id": 174, "q": "Vakuum dielektrik doimiysi (ε0) birligi qanday?", "options": ["F/m", "H/m", "Om", "V"]}, {"id": 175, "q": "Vakuum magnit doimiysi (μ0) qiymati qancha?", "options": ["4π·10⁻⁷ H/m", "8.85·10⁻¹² F/m", "1 H/m", "0 H/m"]}, {"id": 176, "q": "Kulon qonuni qanday ifodalanadi?", "options": ["F ∝ q1·q2 / r²", "F ∝ q1 / r", "F ∝ q1·q2·r", "F ∝ r²"]}, {"id": 177, "q": "Elektrostatik maydon nima?", "options": ["Zaryadlar orasidagi kuch maydoni", "Magnit maydon turi", "Tok oqimi", "Harorat maydoni"]}, {"id": 178, "q": "Operator usul nimaga asoslangan?", "options": ["Laplas almashtirishiga", "Faqat Furye qatoriga", "Faqat Om qonuniga", "Faqat Kirxgof tenglamalariga emas"]}, {"id": 179, "q": "Laplas almashtirishi qanday aniqlanadi?", "options": ["L{f(t)} = ∫₀^∞ f(t)·e^(-st) dt", "L{f(t)} = ∫₀^∞ f(t)·e^(st) dt", "L{f(t)} = f(t) · s", "L{f(t)} = f&#x27;(t)"]}, {"id": 180, "q": "Operator usulda o&#x27;tkinchi jarayon nimaga aylanadi?", "options": ["Algebraik tenglamalarga", "Differensial tenglamalarga", "Integral tenglamalarga", "Faqat grafikka"]}, {"id": 181, "q": "Induktivlikning operator impedansi qanday?", "options": ["Z<sub>L</sub> (s) = s·L", "Z<sub>L</sub> (s) = 1 / (s·L)", "Z<sub>L</sub> (s) = s·C", "Z<sub>CL</sub> (s) = L"]}, {"id": 182, "q": "Sig&#x27;imning operator impedansi qanday?", "options": ["Z<sub>C</sub> (s) = 1 / (s·C)", "Z<sub>C</sub>(s) = s·C", "Z<sub>C</sub> (s) = s·L", "Z<sub>C</sub> (s) = C"]}, {"id": 183, "q": "Birlik pog&#x27;ona funksiyaning tasviri qanday?", "options": ["1 / s", "s", "1", "0"]}, {"id": 184, "q": "Dirak impulsining tasviri qanday?", "options": ["1", "1 / s", "s", "0"]}, {"id": 185, "q": "RL zanjirda tok ulanganda (E ulanishda) qanday o&#x27;zgaradi?", "options": ["i(t) = (E/R)·(1 - e^(-t/τ))", "i(t) = E·e^(-t/τ)", "i(t) = E/R (doim)", "i(t) = 0"]}, {"id": 186, "q": "RC zanjirda kondensator kuchlanishi qanday o&#x27;zgaradi?", "options": ["u<sub>C</sub>(t) = E·(1 - e^(-t/RC))", "u<sub>C</sub> (t) = E·e^(-t/RC)", "u<sub>C</sub> (t) = E (doim)", "u<sub>C</sub> (t) = 0"]}, {"id": 187, "q": "RC zanjirning vaqt doimiysida kondensator kuchlanishi qancha yetadi?", "options": ["Barqaror qiymatning taxminan 63% iga", "10% iga", "100% iga", "0% iga"]}, {"id": 188, "q": "RL zanjirdan manbani uzganda tok qanday o&#x27;zgaradi?", "options": ["i = I0·e^(-t/τ)", "i = I0·(1 - e^(-t/τ))", "i = I0 (doim)", "i = 0"]}, {"id": 189, "q": "Induktivlikdagi tok keskin sakramasligi nima bilan izohlanadi?", "options": ["Magnit energiyaning keskin o&#x27;zgara olmasligi bilan", "Qarshilikning nolga tengligi bilan", "Sig&#x27;imning cheksizligi bilan", "Hech qanday sabab yo&#x27;q"]}, {"id": 190, "q": "Kondensatordagi kuchlanish keskin sakramasligi nima bilan izohlanadi?", "options": ["Elektr energiyaning keskin o&#x27;zgara olmasligi bilan", "Induktivlikning nolga tengligi bilan", "Qarshilikning cheksizligi bilan", "Hech qanday sabab yo&#x27;q"]}, {"id": 191, "q": "Operator usulda boshlang&#x27;ich shartlar qayerda hisobga olinadi?", "options": ["Tasvir tenglamasida", "Faqat yakuniy javobda", "Hisobga olinmaydi", "Faqat grafikda"]}, {"id": 192, "q": "Operator usulda chastota javobi qaysi ko&#x27;rinishda beriladi?", "options": ["H(jω)", "H(0)", "H(∞)", "H(-1)"]}, {"id": 193, "q": "Chiziqli zanjirda superpozitsiya qo&#x27;llanishi uchun qanday shart bajarilishi kerak?", "options": ["Zanjir chiziqli bo&#x27;lishi", "Zanjir nochiziqli bo&#x27;lishi", "Zanjir faqat rezistiv bo&#x27;lishi", "Zanjir faqat sig&#x27;imli bo&#x27;lishi"]}, {"id": 194, "q": "Nochiziqli zanjirda superpozitsiya prinsipi qanday?", "options": ["Qo&#x27;llanilmaydi", "Har doim qo&#x27;llaniladi", "Faqat chastota nolida qo&#x27;llaniladi", "Faqat kuchlanishda qo&#x27;llaniladi"]}, {"id": 195, "q": "Ferromagnit o&#x27;zak to&#x27;yinganda B qanday o&#x27;zgaradi?", "options": ["Deyarli ortmaydi", "Ortadi", "Kamayadi", "Cheksizga intiladi"]}, {"id": 196, "q": "Ferromagnit materialning magnit o&#x27;tkazuvchanligi qanday?", "options": ["μ = B / H, nochiziqli va o&#x27;zgaruvchan", "Doimiy va chiziqli", "Nolga teng", "Cheksiz"]}, {"id": 197, "q": "Nochiziqli sig&#x27;imda zaryad-kuchlanish bog&#x27;liqligi qanday?", "options": ["Nochiziqli", "Chiziqli", "Doimiy", "Nolga teng"]}, {"id": 198, "q": "Nochiziqli induktivlikda flyuks-tok bog&#x27;liqligi qanday?", "options": ["Nochiziqli", "Chiziqli", "Doimiy", "Nolga teng"]}, {"id": 199, "q": "Lorents kuchi qaysi formula bilan ifodalanadi?", "options": ["F = q·(E + v·B)", "F = q·E·0", "F = q / (E + v)", "F = q·B / v"]}, {"id": 200, "q": "Biot-Savar qonuni nimani aniqlaydi?", "options": ["Tok elementidan hosil bo&#x27;ladigan magnit maydonni", "Elektr maydon kuchlanganligini", "Qarshilikni", "Quvvatni"]}, {"id": 201, "q": "Amper qonuni qanday yoziladi?", "options": ["∮H·dl = I", "∮E·dl = 0", "∮B·dS = 1", "∮J·dS = 0"]}, {"id": 202, "q": "Faradey induksiya qonuni qaysi ko&#x27;rinishda?", "options": ["e = -dΦ/dt", "e = dΦ/dt", "e = Φ", "e = Φ / t"]}, {"id": 203, "q": "Lenz qoidasi nimani aytadi?", "options": ["Induksiyalangan EYuK o&#x27;zini hosil qilgan o&#x27;zgarishga qarshi yo&#x27;naladi", "Induksiyalangan EYuK o&#x27;zgarishga yordam beradi", "EYuK nolga teng", "EYuK cheksiz"]}, {"id": 204, "q": "Induktivlik kuchlanishi qaysi formula bilan ifodalanadi?", "options": ["u = L·di/dt", "u = L / (di/dt)", "u = L·i", "u = L·dt"]}, {"id": 205, "q": "Magnit maydon energiyasi zichligi qanday ifodalanadi?", "options": ["w = ½·B·H", "w = B / H", "w = B·H·2", "w = 0"]}, {"id": 206, "q": "Elektr maydon energiyasi zichligi qanday ifodalanadi?", "options": ["w = ½·ε·E²", "w = ε / E²", "w = E / ε", "w = 0"]}, {"id": 207, "q": "Zaryad saqlanish qonuni maydon ko&#x27;rinishida qanday yoziladi?", "options": ["∮J·dS = -dq/dt", "∮J·dS = q", "∮J·dS = dq", "∮J·dS = dq/dt"]}, {"id": 208, "q": "Magnit oqim uchun Maksvell tenglamasi qanday?", "options": ["div B = 0", "div B = ρ", "div B = ∂E/∂t", "div B = J"]}, {"id": 209, "q": "Kondensatordagi maydon energiyasi qaysi formula bilan topiladi?", "options": ["W = ½·C·U²", "W = C·U", "W = C / U²", "W = 2·C·U"]}, {"id": 210, "q": "Induktivlikdagi magnit energiya qaysi formula bilan topiladi?", "options": ["W = ½·L·I²", "W = L·I", "W = L / I²", "W = 2·L·I"]}, {"id": 211, "q": "Nochiziqli magnit zanjirda ish nuqtasi qanday aniqlanadi?", "options": ["Grafik yoki iterativ usul bilan", "Faqat Om qonuni bilan", "Faqat Kirxgof qonuni bilan", "Hech qanday usul bilan"]}, {"id": 212, "q": "Ferrorezonansda tok shakli qanday bo&#x27;ladi?", "options": ["Nosinusoidal (buzilgan)", "Aniq sinusoidal", "Doimiy", "Nolga teng"]}, {"id": 213, "q": "Ferromagnit o&#x27;zakdagi gisterezis yo&#x27;qotishlari chastotaga qanday bog&#x27;liq?", "options": ["Chastotaga proporsional", "Chastotaga teskari proporsional", "Bog&#x27;liq emas", "Kvadratga proporsional emas, teskari"]}, {"id": 214, "q": "Fuko toklari yo&#x27;qotishlarini kamaytirish uchun nima qilinadi?", "options": ["O&#x27;zak lamellardan (izolyatsiyalangan plastinkalardan) yig&#x27;iladi", "O&#x27;zak yaxlit metalldan qilinadi", "O&#x27;zak qizdiriladi", "O&#x27;zak sovitiladi"]}, {"id": 215, "q": "Stabilitron nochiziqli element sifatida qanday xususiyatga ega?", "options": ["Teskari kuchlanishda barqaror kuchlanish beradi", "Tokni chiziqli o&#x27;tkazadi", "Har doim qisqa tutashgan", "Har doim ochiq"]}, {"id": 216, "q": "Laplas tasviridan originalga o&#x27;tish uchun nima ishlatiladi?", "options": ["Teskari Laplas almashtirishi", "Furye almashtirishi", "Om qonuni", "Kirxgof qonuni"]}, {"id": 217, "q": "Laplasning boshlang&#x27;ich qiymat teoremasi qanday?", "options": ["f(0+) = lim(s→∞) s·F(s)", "f(0+) = lim(s→0) F(s)", "f(0+) = F(0)", "f(0+) = 0"]}, {"id": 218, "q": "Laplasning oxirgi qiymat teoremasi qanday?", "options": ["f(∞) = lim(s→0) s·F(s)", "f(∞) = lim(s→∞) F(s)", "f(∞) = F(∞)", "f(∞) = 0"]}, {"id": 219, "q": "L{e<sup>(-at)</sup>} tasviri qanday?", "options": ["1 / (s + a)", "1 / (s - a)", "s / (s + a)", "a / s"]}, {"id": 220, "q": "L{sin ωt} tasviri qanday?", "options": ["ω / (s² + ω²)", "s / (s² + ω²)", "1 / (s + ω)", "ω · s"]}, {"id": 221, "q": "L{cos ωt} tasviri qanday?", "options": ["s / (s² + ω²)", "ω / (s² + ω²)", "1 / (s + ω)", "s · ω"]}, {"id": 222, "q": "Operator tok tasviri qanday topiladi?", "options": ["I(s) = U(s) / Z(s)", "I(s) = U(s) · Z(s)", "I(s) = Z(s) / U(s)", "I(s) = U(s) + Z(s)"]}, {"id": 223, "q": "Maksvellning integral shakli Faradey qonunini qanday ifodalaydi?", "options": ["∮E·dl = -dΦ/dt", "∮E·dl = Φ", "∮E·dl = dΦ/dt", "∮E·dl = 0 · Φ"]}, {"id": 224, "q": "Elektrostatik maydonda E va potensial orasidagi bog&#x27;liqlik qanday?", "options": ["E = -grad φ", "E = grad φ", "E = φ", "E = 0"]}, {"id": 225, "q": "Ferromagnit o&#x27;zakdagi gisterezis yo&#x27;qotishlari qanday qonun bo&#x27;yicha o&#x27;zgaradi (Shteynmets)?", "options": ["P<sub>h</sub> ∝ f· B<sub>m</sub><sup>n</sup>", "P<sub>h</sub> ∝ f<sup>0</sup>", "P<sub>h</sub> ∝ 1 / f", "P<sub>h</sub> ∝ B<sub>m</sub><sup>-n</sup>"]}, {"id": 226, "q": "n ta tugunli zanjirda tugun potensiallari usulida mustaqil tenglamalar soni nechta?", "options": ["n - 1", "n", "n + 1", "2n"]}, {"id": 227, "q": "b ta tarmoqli, n ta tugunli zanjirda mustaqil konturlar soni nechta?", "options": ["b - n + 1", "b + n", "b · n", "n - 1"]}, {"id": 228, "q": "b ta tarmoqli zanjirda Kirxgof tenglamalarining umumiy soni nechta?", "options": ["b", "b + 1", "b - 1", "2b"]}, {"id": 229, "q": "Tevenen usulida E qiymati nimaga teng?", "options": ["Ochiq zanjirdagi kuchlanish U<sub>oc</sub>", "Qisqa tutashuv toki", "Yuklamadagi tok", "Nolga teng"]}, {"id": 230, "q": "Norton usulida tok manbai qiymati nimaga teng?", "options": ["Qisqa tutashuv toki I<sub>qt</sub>", "Ochiq zanjirdagi kuchlanish", "Yuklamadagi quvvat", "Nolga teng"]}, {"id": 231, "q": "Tevenen qarshiligi qiymati qaysi formula bilan topiladi (R<sub>th</sub> = U<sub>oc</sub> / I<sub>qt</sub>)?", "options": ["R<sub>th</sub> = U<sub>oc</sub> / I<sub>qt</sub>", "R<sub>th</sub> = I<sub>qt</sub> / U<sub>oc</sub>", "R<sub>th</sub> = U<sub>o</sub>· I<sub>qt</sub>", "R<sub>th</sub> = 0"]}, {"id": 232, "q": "Yuklamaga maksimal quvvat uzatish sharti qanday?", "options": ["R<sub>yuk</sub>= R<sub>th</sub>", "R<sub>yuk</sub> = 0", "R<sub>yuk</sub> = ∞", "R<sub>yuk</sub>= 2· R<sub>th</sub>"]}, {"id": 233, "q": "Maksimal quvvat qaysi formula bilan topiladi?", "options": ["P<sub>max</sub>= E² / (4· R<sub>th</sub>)", "P<sub>max</sub> = E² / R<sub>th</sub>", "P<sub>max</sub> = E · R<sub>th</sub>", "P<sub>max</sub> = E / (4·R<sub>th</sub>)"]}, {"id": 234, "q": "Uchta teng 6 Om rezistor parallel ulanganda umumiy qarshilik qancha?", "options": ["2 Om", "6 Om", "18 Om", "3 Om"]}, {"id": 235, "q": "Uchta 2 Om rezistor ketma-ket ulanganda umumiy qarshilik qancha?", "options": ["6 Om", "2 Om", "2/3 Om", "8 Om"]}, {"id": 236, "q": "RC zanjirda R = 1 kOm, C = 1 mkF bo&#x27;lsa, vaqt doimiysi qancha?", "options": ["1 ms", "1 s", "1 mks", "1 kOm"]}, {"id": 237, "q": "RL zanjirda L = 1 H, R = 1 kOm bo&#x27;lsa, vaqt doimiysi qancha?", "options": ["1 ms", "1 s", "1 kOm", "1 mks"]}, {"id": 238, "q": "C = 2 mkF, U = 100 V bo&#x27;lsa, kondensatordagi energiya qancha?", "options": ["0.01 J", "1 J", "0.1 J", "100 J"]}, {"id": 239, "q": "L = 0.5 H, I = 2 A bo&#x27;lsa, induktivlikdagi energiya qancha?", "options": ["1 J", "0.5 J", "2 J", "4 J"]}, {"id": 240, "q": "U = 10 V, R = 5 Om bo&#x27;lsa, tok qancha?", "options": ["2 A", "50 A", "0.5 A", "15 A"]}, {"id": 241, "q": "U = 10 V, I = 2 A bo&#x27;lsa, quvvat qancha?", "options": ["20 W", "5 W", "12 W", "0.2 W"]}, {"id": 242, "q": "P = 20 W, t = 5 s bo&#x27;lsa, energiya qancha?", "options": ["100 J", "4 J", "25 J", "15 J"]}, {"id": 243, "q": "I = 2 A, t = 10 s bo&#x27;lsa, o&#x27;tgan zaryad qancha?", "options": ["20 C", "5 C", "0.2 C", "12 C"]}, {"id": 244, "q": "B = 1 T, S = 0.01 m² bo&#x27;lsa, magnit oqim qancha?", "options": ["0.01 Wb", "1 Wb", "0.1 Wb", "100 Wb"]}, {"id": 245, "q": "N = 100 o&#x27;ram, I = 2 A bo&#x27;lsa, magnit yurituvchi kuch qancha?", "options": ["200 A·o&#x27;ram", "50 A·o&#x27;ram", "2 A·o&#x27;ram", "102 A·o&#x27;ram"]}, {"id": 246, "q": "Magnit qarshilik qaysi formula bilan topiladi?", "options": ["R<sub>m</sub> = l / (μ·S)", "R<sub>m</sub> = μ·S / l", "R<sub>m</sub> = l·S / μ", "R<sub>m</sub> = μ / (l·S)"]}, {"id": 247, "q": "Transformatorda N1/N2 = 10 bo&#x27;lsa, U2 qanday topiladi?", "options": ["U2 = U1 / 10", "U2 = 10·U1", "U2 = U1", "U2 = U1 + 10"]}, {"id": 248, "q": "L = 0.1 H, di/dt = 10 A/s bo&#x27;lsa, o&#x27;zinduksiya EYuKi qancha?", "options": ["1 V", "100 V", "0.1 V", "10 V"]}, {"id": 249, "q": "C = 1 mkF, du/dt = 1000 V/s bo&#x27;lsa, sig&#x27;im toki qancha?", "options": ["1 mA", "1 A", "1 mkA", "1000 A"]}, {"id": 250, "q": "f = 50 Hz bo&#x27;lsa, burchak chastotasi qancha?", "options": ["314 rad/s", "50 rad/s", "3.14 rad/s", "5000 rad/s"]}, {"id": 251, "q": "L = 0.1 H, ω = 314 rad/s bo&#x27;lsa, induktiv qarshilik qancha?", "options": ["31.4 Om", "314 Om", "3.14 Om", "0.1 Om"]}, {"id": 252, "q": "C = 100 mkF, ω = 314 rad/s bo&#x27;lsa, sig&#x27;im qarshiligi qancha?", "options": ["31.8 Om", "3.18 Om", "318 Om", "0.01 Om"]}, {"id": 253, "q": "L = 1 mH, C = 1 mkF bo&#x27;lsa, rezonans chastotasi qancha?", "options": ["5.03 kHz", "50 Hz", "159 Hz", "1 MHz"]}, {"id": 254, "q": "R = 1 kOm, C = 1 mkF RC filtrning kesish chastotasi qancha?", "options": ["159 Hz", "1.59 kHz", "50 Hz", "1 MHz"]}, {"id": 255, "q": "Kuchlanish va tok orasida faza siljishi φ bo&#x27;lsa, aktiv quvvat qaysi formula bilan topiladi?", "options": ["P = U·I·cos φ", "P = U·I·sin φ", "P = U·I", "P = U / I"]}, {"id": 256, "q": "Reaktiv quvvat qaysi formula bilan topiladi?", "options": ["Q = U·I·sin φ", "Q = U·I·cos φ", "Q = U / I", "Q = U·I·tan φ"]}, {"id": 257, "q": "To&#x27;liq quvvat qaysi formula bilan topiladi?", "options": ["S = U·I", "S = U·I·cos φ", "S = U·I·sin φ", "S = U / I"]}, {"id": 258, "q": "Quvvat koeffitsiyenti qanday ifodalanadi?", "options": ["cos φ", "sin φ", "tan φ", "1 / φ"]}, {"id": 259, "q": "Induktiv yuklamada tok kuchlanishdan qanday siljiydi?", "options": ["Orqada (kechikadi)", "Oldinda", "Bir xil fazada", "180° siljiydi"]}, {"id": 260, "q": "Sig&#x27;imli yuklamada tok kuchlanishdan qanday siljiydi?", "options": ["Oldinda", "Orqada", "Bir xil fazada", "90° siljiydi"]}, {"id": 261, "q": "Sinusoidal kuchlanish va tok fazorlari diagrammasi nimani ko&#x27;rsatadi?", "options": ["Faza siljishi va amplitudalar nisbatini", "Faqat chastotani", "Faqat quvvatni", "Faqat qarshilikni"]}, {"id": 262, "q": "RC past chastotali filtr qaysi chastotalarni o&#x27;tkazadi?", "options": ["Past chastotalarni", "Yuqori chastotalarni", "Faqat nolni", "Hech qanday chastotani"]}, {"id": 263, "q": "Yuqori chastotali filtr uchun kesish chastotasi qaysi formula bilan topiladi?", "options": ["f<sub>c</sub> = 1 / (2π·R·C)", "f<sub>c</sub> = 2π·R·C", "f<sub>c</sub> = R·C", "f<sub>c</sub> = 0"]}, {"id": 264, "q": "LC past chastotali filtrning kesish chastotasi qaysi formula bilan topiladi?", "options": ["f<sub>c</sub> = 1 / (π·√(L·C))", "f<sub>c</sub> = π·√(L·C)", "f<sub>c</sub> = √(L·C)", "f<sub>c</sub> = L·C"]}, {"id": 265, "q": "Liniyada to&#x27;lqin uzunligi qaysi formula bilan topiladi?", "options": ["λ = v / f", "λ = v · f", "λ = f / v", "λ = v²·f"]}, {"id": 266, "q": "Xarakteristik qarshiligi Z<sub>0</sub> = 50 Om, yuklama Z<sub>yuk</sub> = 100 Om bo&#x27;lgan λ/4 liniyaning kirish qarshiligi qancha?", "options": ["25 Om", "100 Om", "50 Om", "200 Om"]}, {"id": 267, "q": "Liniya moslashgan bo&#x27;lsa, qaytish koeffitsiyenti qancha?", "options": ["Γ = 0", "Γ = 1", "Γ = -1", "Γ = 2"]}, {"id": 268, "q": "Turg&#x27;un to&#x27;lqin koeffitsiyenti (VSWR) qaysi formula bilan topiladi?", "options": ["(1 + |Γ|) / (1 - |Γ|)", "(1 - |Γ|) / (1 + |Γ|)", "|Γ| · 2", "1 / |Γ|"]}, {"id": 269, "q": "Moslashgan liniyada VSWR qancha?", "options": ["1", "0", "2", "Cheksiz"]}, {"id": 270, "q": "Fuko toklarini kamaytirish uchun magnit o&#x27;zak qanday tayyorlanadi?", "options": ["Izolyatsiyalangan lamellardan", "Yaxlit metall bo&#x27;lagidan", "Havo bo&#x27;shlig&#x27;isiz", "Qizdirilgan holda"]}, {"id": 271, "q": "Laplas almashtirishida f(t) = e<sup>(-at)</sup> ning tasviri qanday?", "options": ["1 / (s + a)", "s / (s + a)", "a / s", "1 / (s - a)"]}, {"id": 272, "q": "Laplas almashtirishida f(t) = 1 (birlik pog&#x27;ona) ning tasviri qanday?", "options": ["1 / s", "s", "1", "0"]}, {"id": 273, "q": "Laplas almashtirishida f(t) = sin(ωt) ning tasviri qanday?", "options": ["ω / (s² + ω²)", "s / (s² + ω²)", "1 / (s + ω)", "ω · s"]}, {"id": 274, "q": "Laplas almashtirishida f(t) = cos(ωt) ning tasviri qanday?", "options": ["s / (s² + ω²)", "ω / (s² + ω²)", "1 / (s + ω)", "ω · s"]}, {"id": 275, "q": "Induktivlikning operator tasviri qanday?", "options": ["s·L", "L / s", "L", "1 / (s·L)"]}, {"id": 276, "q": "Sig&#x27;imning operator tasviri qanday?", "options": ["1 / (s·C)", "s·C", "C", "C / s"]}, {"id": 277, "q": "R, L, C ketma-ket zanjirning operator impedansi qanday?", "options": ["R + s·L + 1/(s·C)", "R·s·L·C", "R / (s·L·C)", "1 / (R + s·L + C)"]}, {"id": 278, "q": "Seriya RLC zanjirda rezonans sharti qanday?", "options": ["X<sub>L</sub> = X<sub>C</sub>", "R = 0 va L = 0", "X<sub>L</sub> = 2 X<sub>C</sub>", "X<sub>C</sub> = 0"]}, {"id": 279, "q": "Seriya RLC zanjirda sifat omili (Q) qanday ta&#x27;sir qiladi?", "options": ["Q katta bo&#x27;lsa, rezonans egriligi tor bo&#x27;ladi", "Q kichik bo&#x27;lsa, tor bo&#x27;ladi", "Q hech narsaga ta&#x27;sir qilmaydi", "Q faqat tokka ta&#x27;sir qiladi"]}, {"id": 280, "q": "Rezonans kengligi qaysi formula bilan topiladi?", "options": ["Δf = f0 / Q", "Δf = f0 · Q", "Δf = Q", "Δf = 1 / f0"]}, {"id": 281, "q": "Rezonansda kondensatordagi kuchlanish qanday bo&#x27;ladi?", "options": ["U<sub>C</sub> = Q · U", "U<sub>C</sub> = U / Q", "U<sub>C</sub> = 0", "U<sub>C</sub> = U"]}, {"id": 282, "q": "Parallel rezonansda kontur tokining kattaligi qanday bo&#x27;ladi?", "options": ["Manba tokiga nisbatan kichik", "Manba tokidan katta", "Nolga teng", "Cheksiz"]}, {"id": 283, "q": "Ikki tugunli zanjirda tugun potensiallari usulida tenglama qanday ko&#x27;rinishga ega bo&#x27;ladi?", "options": ["Y·φ = J (tenglama)", "R·φ = 0", "L·φ = C", "φ = 0"]}, {"id": 284, "q": "Bir jinsli liniyada tekis kuchlanish to&#x27;lqini nimaga bog&#x27;liq?", "options": ["Kirish kuchlanishi va liniya parametrlariga", "Faqat chastotaga", "Faqat uzunlikka", "Hech qanday omilga"]}, {"id": 285, "q": "Liniyada kuchlanish to&#x27;lqinining o&#x27;zgarish tezligi nima bilan belgilanadi?", "options": ["Faza tezligi v", "Faqat yuklama", "Faqat generator EYuKi", "Hech narsa"]}, {"id": 286, "q": "Yugurma to&#x27;lqinning amplitudasi liniya bo&#x27;ylab qanday o&#x27;zgaradi (yo&#x27;qotishsiz)?", "options": ["O&#x27;zgarmaydi", "Cheksiz ortadi", "Nolga tushadi", "Tasodifiy"]}, {"id": 287, "q": "Qisqa tutashgan λ/4 liniya kirishi qanday ishlaydi?", "options": ["Ochiq zanjir kabi (cheksiz qarshilik)", "Qisqa tutashgan kabi (nol qarshilik)", "Rezistor kabi", "Manba kabi"]}, {"id": 288, "q": "Ochiq λ/4 liniya kirishi qanday ishlaydi?", "options": ["Qisqa tutashgan kabi (nol qarshilik)", "Ochiq kabi (cheksiz qarshilik)", "Rezistor kabi", "Manba kabi"]}, {"id": 289, "q": "Liniyada kuchlanish qaytish koeffitsiyenti Γ uchun |Γ| qiymati qanday bo&#x27;lishi mumkin?", "options": ["0 dan 1 gacha", "1 dan katta", "Manfiy", "Cheksiz"]}, {"id": 290, "q": "Passiv to&#x27;rtqutblikda Z11 parametri qanday aniqlanadi?", "options": ["I2 = 0 da V1 / I1", "V2 = 0 da V1 / I1", "I1 = 0 da V2 / I2", "V1 = 0 da I1 / V2"]}, {"id": 291, "q": "Passiv to&#x27;rtqutblikda Y11 parametri qanday aniqlanadi?", "options": ["V2 = 0 da I1 / V1", "I2 = 0 da I1 / V1", "V1 = 0 da I2 / V2", "I1 = 0 da V1 / I2"]}, {"id": 292, "q": "Yarim to&#x27;lqin liniya yuklamaga nisbatan qanday ta&#x27;sir qiladi?", "options": ["Kirish qarshiligini yuklamaga teng qiladi", "Kirish qarshiligini nolga aylantiradi", "Kirish qarshiligini cheksizga aylantiradi", "Ta&#x27;sir qilmaydi"]}, {"id": 293, "q": "Rezonans konturda sifat omili Q = 15 bo&#x27;lsa, o&#x27;tkazish polosasi nisbati qanday?", "options": ["Δf / f0 = 1 / 15", "Δf / f0 = 15", "Δf / f0 = 1", "Δf / f0 = 0"]}, {"id": 294, "q": "Rezonans kengligi Δf = f0 / Q formulasi qaysi hollarda qo&#x27;llaniladi?", "options": ["Seriya va parallel RLC zanjirlarda", "Faqat o&#x27;zgarmas tok zanjirlarida", "Faqat nochiziqli zanjirlarda", "Faqat magnit zanjirlarda"]}, {"id": 295, "q": "Seriya RLC zanjirda rezonans chastotasida tok qanday bo&#x27;ladi?", "options": ["Maksimal (U / R)", "Nolga teng", "Minimal", "Cheksiz"]}, {"id": 296, "q": "Nochiziqli zanjirda sinusoidal kirishga javob qanday bo&#x27;ladi?", "options": ["Garmonikalar (yuqori chastotali tashkil etuvchilar) hosil bo&#x27;ladi", "Faqat asosiy garmonika qoladi", "Javob nolga teng bo&#x27;ladi", "Javob cheksiz bo&#x27;ladi"]}, {"id": 297, "q": "Ferrorezonans sxemada rezonans qaysi elementlar orasida hosil bo&#x27;ladi?", "options": ["Nochiziqli induktivlik va sig&#x27;im orasida", "Faqat ikki rezistor orasida", "Faqat ikki manba orasida", "Faqat ikki diod orasida"]}, {"id": 298, "q": "Kirxgofning kuchlanishlar qonuni operator shaklda qanday yoziladi?", "options": ["Σ U<sub>k</sub>(s) = 0", "Σ I<sub>k</sub>(s) = 0", "Σ R<sub>k</sub>(s) = 0", "Σ P<sub>k</sub>(s) = 0"]}, {"id": 299, "q": "Passiv to&#x27;rtqutblikning FIK qiymati qanday bo&#x27;lishi mumkin?", "options": ["1 dan oshmaydi", "1 dan katta", "Manfiy bo&#x27;lishi mumkin", "Cheksiz"]}, {"id": 300, "q": "O&#x27;zgarmas tok barqaror holatda kondensator orqali tok o&#x27;tadimi?", "options": ["Yo&#x27;q, tok o&#x27;tmaydi", "Ha, doim o&#x27;tadi", "Faqat qisqa vaqt o&#x27;tadi", "Faqat manba kuchlanishiga bog&#x27;liq"]}];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const QUIZ_SIZE = 30;
+    const HISTORY_KEY = 'nazariy_elektrotexnika_history_v1';
+
+    let state = {
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      mode: 'instant',
+      isFinished: false,
+      isMistakeDrill: false,
+      reviewFilter: 'all',
+      elapsedSeconds: 0,
+      timerId: null
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function stopTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.elapsedSeconds = 0;
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        if (!state.isFinished) {
+          state.elapsedSeconds += 1;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const text = formatTime(state.elapsedSeconds);
+      document.getElementById('timer-display').textContent = text;
+      document.getElementById('timer-display-mobile').textContent = text;
+    }
+
+    function buildQuizItems(sourceList) {
+      return sourceList.map(item => {
+        const tagged = item.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === 0
+        }));
+        const shuffledOptions = shuffle(tagged);
+        const correctIndex = shuffledOptions.findIndex(o => o.isCorrect);
+        return {
+          id: item.id,
+          q: item.q,
+          options: shuffledOptions,
+          correctIndex: correctIndex
+        };
+      });
+    }
+
+    function startNewQuiz(customBank = null) {
+      const isDrill = Array.isArray(customBank) && customBank.length > 0;
+      const picked = isDrill
+        ? shuffle(customBank)
+        : shuffle(QUESTION_BANK).slice(0, Math.min(QUIZ_SIZE, QUESTION_BANK.length));
+
+      state.questions = buildQuizItems(picked);
+      state.answers = new Array(state.questions.length).fill(null);
+      state.currentIndex = 0;
+      state.isFinished = false;
+      state.isMistakeDrill = isDrill;
+      state.reviewFilter = 'all';
+
+      document.getElementById('quiz-view').classList.remove('hidden');
+      document.getElementById('results-view').classList.add('hidden');
+      document.getElementById('finish-modal').classList.add('hidden');
+
+      const badge = document.getElementById('quiz-type-badge');
+      if (isDrill) {
+        badge.textContent = `Xatolarni qayta ishlash (${state.questions.length} ta)`;
+        badge.className = 'pill pill-rose';
+      } else {
+        badge.textContent = `${state.questions.length} talik tasodifiy test`;
+        badge.className = 'pill pill-indigo';
+      }
+
+      startTimer();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      document.getElementById('mode-instant-btn').classList.toggle('active', newMode === 'instant');
+      document.getElementById('mode-exam-btn').classList.toggle('active', newMode === 'exam');
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      if (state.isFinished) return;
+      const cur = state.currentIndex;
+      if (state.mode === 'instant' && state.answers[cur] !== null) return;
+      state.answers[cur] = optIdx;
+      renderQuiz();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= state.questions.length) return;
+      state.currentIndex = idx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const total = state.questions.length;
+      const curIdx = state.currentIndex;
+      const item = state.questions[curIdx];
+      const chosen = state.answers[curIdx];
+      const answeredCount = state.answers.filter(a => a !== null).length;
+
+      document.getElementById('answered-counter').innerHTML =
+        `Belgilandi: <strong>${answeredCount} / ${total}</strong>`;
+
+      const livePill = document.getElementById('live-score-pill');
+      if (state.mode === 'instant') {
+        let lc = 0, lw = 0;
+        state.questions.forEach((qItem, i) => {
+          if (state.answers[i] !== null) {
+            if (state.answers[i] === qItem.correctIndex) lc++;
+            else lw++;
+          }
+        });
+        document.getElementById('live-correct').textContent = String(lc);
+        document.getElementById('live-wrong').textContent = String(lw);
+        livePill.classList.remove('hidden');
+      } else {
+        livePill.classList.add('hidden');
+      }
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      document.getElementById('q-number-badge').textContent = `Savol ${curIdx + 1} / ${total}`;
+      document.getElementById('q-bank-id').textContent = `Baza #${item.id}`;
+      document.getElementById('nav-legend-text').textContent = `1–${total}`;
+      document.getElementById('question-text').innerHTML = item.q;
+
+      const optionsList = document.getElementById('options-list');
+      optionsList.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'option-btn';
+        let tagHtml = '';
+
+        if (state.mode === 'instant' && chosen !== null) {
+          btn.disabled = true;
+          if (idx === item.correctIndex) {
+            cls += ' correct';
+            tagHtml = `<span class="opt-tag ok">To'g'ri javob</span>`;
+          } else if (idx === chosen) {
+            cls += ' wrong';
+            tagHtml = `<span class="opt-tag bad">Noto'g'ri</span>`;
+          } else {
+            cls += ' dimmed';
+          }
+        } else if (chosen === idx) {
+          cls += ' selected';
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="opt-letter">${LETTERS[idx]}</span>
+          <span class="opt-text">${opt.text}</span>
+          ${tagHtml}
+        `;
+        btn.addEventListener('click', () => selectOption(idx));
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById('instant-feedback');
+      if (state.mode === 'instant' && chosen !== null) {
+        fb.classList.remove('hidden');
+        if (chosen === item.correctIndex) {
+          fb.className = 'feedback-banner ok';
+          fb.innerHTML = `<span>&#10004; <strong>To'g'ri!</strong> Javob: <strong>${LETTERS[item.correctIndex]})</strong> ${item.options[item.correctIndex].text}</span>`;
+        } else {
+          fb.className = 'feedback-banner bad';
+          fb.innerHTML = `<span>&#10006; <strong>Noto'g'ri!</strong> To'g'ri javob: <strong>${LETTERS[item.correctIndex]})</strong> ${item.options[item.correctIndex].text}</span>`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = curIdx === 0;
+      document.getElementById('btn-next').classList.toggle('hidden', curIdx === total - 1);
+
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      state.questions.forEach((qItem, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        const ans = state.answers[idx];
+        let cls = 'nav-dot';
+        if (idx === curIdx) {
+          cls += ' current';
+        } else if (ans !== null) {
+          if (state.mode === 'instant') {
+            cls += ans === qItem.correctIndex ? ' ok' : ' bad';
+          } else {
+            cls += ' answered';
+          }
+        }
+        dot.className = cls;
+        dot.textContent = String(idx + 1);
+        dot.addEventListener('click', () => goToQuestion(idx));
+        grid.appendChild(dot);
+      });
+    }
+
+    function requestFinishQuiz() {
+      const unanswered = state.answers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        document.getElementById('finish-modal-msg').textContent =
+          `${unanswered} ta savol hali belgilanmagan. Belgilanmagan savollar xato deb hisoblanadi. Baribir yakunlaysizmi?`;
+        document.getElementById('finish-modal').classList.remove('hidden');
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('finish-modal').classList.add('hidden');
+      state.isFinished = true;
+      stopTimer();
+
+      const total = state.questions.length;
+      let correctCount = 0;
+      let unansweredCount = 0;
+      const letterCounts = { A: 0, B: 0, C: 0, D: 0 };
+
+      state.questions.forEach((item, idx) => {
+        letterCounts[LETTERS[item.correctIndex]] += 1;
+        const ans = state.answers[idx];
+        if (ans === null) unansweredCount += 1;
+        else if (ans === item.correctIndex) correctCount += 1;
+      });
+
+      const wrongCount = total - correctCount;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      saveHistory({
+        date: new Date().toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        correct: correctCount,
+        wrong: wrongCount,
+        total: total,
+        percent: percent,
+        time: formatTime(state.elapsedSeconds),
+        isDrill: state.isMistakeDrill
+      });
+
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('results-view').classList.remove('hidden');
+
+      const badge = document.getElementById('result-badge');
+      if (percent >= 86) {
+        badge.textContent = "A'lo natija!";
+        badge.className = 'pill pill-emerald';
+      } else if (percent >= 70) {
+        badge.textContent = 'Yaxshi natija!';
+        badge.className = 'pill pill-indigo';
+      } else if (percent >= 55) {
+        badge.textContent = 'Qoniqarli natija';
+        badge.className = 'pill pill-amber';
+      } else {
+        badge.textContent = "Ko'proq mashq kerak";
+        badge.className = 'pill pill-rose';
+      }
+
+      document.getElementById('result-headline').textContent =
+        `${correctCount} ta to'g'ri, ${wrongCount} ta xato (${percent}%)`;
+      document.getElementById('result-subtitle').textContent =
+        `${total} ta savoldan ${correctCount} tasiga to'g'ri javob berdingiz. Istalgan payt yangi random 30 talik test boshlashingiz mumkin.`;
+
+      document.getElementById('stat-correct').textContent = String(correctCount);
+      document.getElementById('stat-wrong').textContent = String(wrongCount);
+      document.getElementById('stat-percent').textContent = percent + '%';
+      document.getElementById('stat-time').textContent = formatTime(state.elapsedSeconds);
+
+      const unNote = document.getElementById('stat-unanswered-note');
+      if (unansweredCount > 0) {
+        unNote.textContent = `shundan ${unansweredCount} ta belgilanmagan`;
+        unNote.classList.remove('hidden');
+      } else {
+        unNote.classList.add('hidden');
+      }
+
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrongCount === 0);
+
+      document.getElementById('letter-distribution').innerHTML = LETTERS.map(L =>
+        `<span class="dist-pill">${L}: ${letterCounts[L]} ta</span>`
+      ).join('');
+
+      document.getElementById('filter-all').textContent = `Barchasi (${total})`;
+      document.getElementById('filter-wrong').textContent = `Xatolar (${wrongCount})`;
+      document.getElementById('filter-correct').textContent = `To'g'rilar (${correctCount})`;
+
+      setReviewFilter('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      ['all', 'wrong', 'correct'].forEach(f => {
+        document.getElementById('filter-' + f).classList.toggle('active', f === filter);
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
+
+      const items = state.questions.map((item, idx) => ({
+        item, idx, ans: state.answers[idx], isCorrect: state.answers[idx] === item.correctIndex
+      })).filter(entry => {
+        if (state.reviewFilter === 'wrong') return !entry.isCorrect;
+        if (state.reviewFilter === 'correct') return entry.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div style="padding:24px;text-align:center;font-size:14px;color:var(--text-muted);background:var(--slate-50);border-radius:12px;border:1px solid var(--border);">Ushbu bo'limda savollar yo'q.</div>`;
+        return;
+      }
+
+      items.forEach(({ item, idx, ans, isCorrect }) => {
+        const card = document.createElement('div');
+        card.className = `review-item ${isCorrect ? 'ok' : 'bad'}`;
+
+        const userChoiceHtml = ans === null
+          ? `<span class="bad-txt">Belgilanmagan</span>`
+          : `<span class="${isCorrect ? 'ok-txt' : 'bad-txt'}">${LETTERS[ans]}) ${item.options[ans].text}</span>`;
+        const correctHtml = `<span class="ok-txt">${LETTERS[item.correctIndex]}) ${item.options[item.correctIndex].text}</span>`;
+
+        card.innerHTML = `
+          <div class="review-q-row">
+            <div class="review-q"><span style="color:var(--text-soft);margin-right:4px;">${idx + 1}.</span>${item.q}</div>
+            <span class="pill ${isCorrect ? 'pill-emerald' : 'pill-rose'}" style="flex-shrink:0;">${isCorrect ? "To'g'ri" : "Noto'g'ri"}</span>
+          </div>
+          <div class="review-ans">
+            <div><span class="lbl">Sizning javobingiz:</span> ${userChoiceHtml}</div>
+            ${!isCorrect ? `<div><span class="lbl">To'g'ri javob:</span> ${correctHtml}</div>` : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function retryWrongQuestions() {
+      const wrongSourceItems = [];
+      state.questions.forEach((item, idx) => {
+        if (state.answers[idx] !== item.correctIndex) {
+          const orig = QUESTION_BANK.find(q => q.id === item.id);
+          if (orig) wrongSourceItems.push(orig);
+        }
+      });
+      if (wrongSourceItems.length > 0) startNewQuiz(wrongSourceItems);
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(entry) {
+      try {
+        const list = loadHistory();
+        list.unshift(entry);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (e) {}
+      updateHistoryBadge();
+    }
+
+    function clearHistory() {
+      try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+      updateHistoryBadge();
+      renderHistoryModal();
+    }
+
+    function updateHistoryBadge() {
+      const list = loadHistory();
+      const badge = document.getElementById('history-badge');
+      if (list.length > 0) {
+        badge.textContent = String(list.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderHistoryModal() {
+      const list = loadHistory();
+      const container = document.getElementById('history-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div style="padding:32px;text-align:center;font-size:14px;color:var(--text-muted);">Hali yakunlangan testlar yo'q.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="history-row">
+          <div>
+            <div style="font-size:14px;font-weight:700;">
+              ${item.correct} to'g'ri / ${item.wrong} xato
+              <span style="margin-left:6px;font-size:12px;color:${item.percent >= 70 ? 'var(--emerald-dark)' : 'var(--rose-dark)'};">(${item.percent}%)</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+              ${item.date} &bull; ${item.total} savol${item.isDrill ? ' (Xatolar)' : ''} &bull; Vaqt: ${item.time}
+            </div>
+          </div>
+          <span class="pill ${item.percent >= 70 ? 'pill-emerald' : 'pill-rose'}">${item.correct}/${item.total}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-new-quiz-top').addEventListener('click', () => startNewQuiz());
+    document.getElementById('btn-new-quiz-result').addEventListener('click', () => startNewQuiz());
+    document.getElementById('btn-retry-wrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('mode-instant-btn').addEventListener('click', () => setMode('instant'));
+    document.getElementById('mode-exam-btn').addEventListener('click', () => setMode('exam'));
+
+    document.getElementById('btn-prev').addEventListener('click', () => goToQuestion(state.currentIndex - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goToQuestion(state.currentIndex + 1));
+    document.getElementById('btn-finish').addEventListener('click', requestFinishQuiz);
+
+    document.getElementById('modal-cancel-finish').addEventListener('click', () => {
+      document.getElementById('finish-modal').classList.add('hidden');
+    });
+    document.getElementById('modal-confirm-finish').addEventListener('click', finishQuiz);
+
+    document.getElementById('filter-all').addEventListener('click', () => setReviewFilter('all'));
+    document.getElementById('filter-wrong').addEventListener('click', () => setReviewFilter('wrong'));
+    document.getElementById('filter-correct').addEventListener('click', () => setReviewFilter('correct'));
+
+    document.getElementById('btn-history').addEventListener('click', () => {
+      renderHistoryModal();
+      document.getElementById('history-modal').classList.remove('hidden');
+    });
+    document.getElementById('modal-close-history').addEventListener('click', () => {
+      document.getElementById('history-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-close-history-footer').addEventListener('click', () => {
+      document.getElementById('history-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-clear-history').addEventListener('click', clearHistory);
+
+    document.addEventListener('keydown', (e) => {
+      if (state.isFinished) return;
+      if (!document.getElementById('finish-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('history-modal').classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (key === 'a' || key === '1') selectOption(0);
+      else if (key === 'b' || key === '2') selectOption(1);
+      else if (key === 'c' || key === '3') selectOption(2);
+      else if (key === 'd' || key === '4') selectOption(3);
+      else if (e.key === 'ArrowRight') goToQuestion(state.currentIndex + 1);
+      else if (e.key === 'ArrowLeft') goToQuestion(state.currentIndex - 1);
+    });
+
+    updateHistoryBadge();
+    startNewQuiz();
+  </script>
+</body>
+</html>
